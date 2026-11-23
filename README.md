@@ -1,0 +1,41 @@
+# Men-Ions website
+
+The public site for Men-Ions: what we do, how it works, plans, terms and contact.
+
+Stack: Vite + React 19 + TypeScript, Tailwind CSS v4, shadcn/ui (new-york, in `src/components/ui`),
+TanStack Router (routes, typed search params) and TanStack Query (plan data), GSAP + ScrollTrigger
++ MotionPath for animation.
+
+## Run it
+
+```bash
+npm install
+npm run dev        # http://localhost:5173
+npm run build      # type-checks, then builds to dist/
+npm run preview    # serves dist/ on http://localhost:4173
+```
+
+`dist/` is a static site: any static host works (Cloudflare Pages, Netlify, Vercel, Nginx).
+Because routing happens in the browser, the host must send `index.html` for unknown paths
+(SPA fallback), or `/pricing` will 404 on refresh.
+
+## Before going live
+
+1. **Contact details**: `src/content/site.ts`. WhatsApp number, phone, email and office hours are
+   `null` and show as "Coming soon" until filled in. Once `whatsappNumber` is set, every
+   "Start on WhatsApp" button opens a chat and the contact form sends straight to WhatsApp.
+2. **Terms**: `src/content/terms.ts` is a draft written from how the backend behaves. Have a lawyer
+   review it (section 10, liability, is a placeholder) and remove the draft notice in
+   `src/routes/terms.tsx`.
+3. **Prices**: `public/data/plans.json` mirrors `app/plans.py` in the backend. Change both together,
+   or later point `plansQuery` in `src/content/plans.ts` at a backend endpoint.
+
+## Where things are
+
+| Path | What |
+| --- | --- |
+| `src/router.tsx` | All routes, loaders and search-param validation (`/pricing?period=week`, `/contact?topic=rider`) |
+| `src/routes/` | One file per page |
+| `src/components/site/` | Header, footer, animated phone demo, scroll-driven route map, plan cards, plan finder |
+| `src/lib/gsap.ts` | GSAP plugin registration. Every animation is wrapped in `gsap.matchMedia` and skipped for visitors who prefer reduced motion |
+| `src/index.css` | Brand tokens (light and dark themes) and Tailwind theme |

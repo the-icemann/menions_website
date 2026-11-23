@@ -1,0 +1,15 @@
+{
+  "currency": "UGX",
+  "updated": "2026-11-23",
+  "source": "Mirrors app/plans.py CATALOGUE in the Men-Ions backend. Keep the two in sync.",
+  "plans": [
+    { "key": "daily_bronze", "name": "Daily Bronze", "period": "day", "price": 5000, "drops": 2 },
+    { "key": "daily_silver", "name": "Daily Silver", "period": "day", "price": 7000, "drops": 3 },
+    { "key": "daily_gold", "name": "Daily Gold", "period": "day", "price": 9000, "drops": 4 },
+    { "key": "weekly_bronze", "name": "Weekly Bronze", "period": "week", "price": 29000, "drops": 15 },
+    { "key": "weekly_silver", "name": "Weekly Silver", "period": "week", "price": 32000, "drops": 17 },
+    { "key": "weekly_gold", "name": "Weekly Gold", "period": "week", "price": 35000, "drops": 20, "priorityRiders": true },
+    { "key": "monthly", "name": "Monthly", "period": "month", "price": 91000, "drops": 53, "priorityRiders": true }
+  ],
+  "recommended": { "1-2": "weekly_bronze", "3-5": "weekly_gold", "6+": "monthly" }
+}
