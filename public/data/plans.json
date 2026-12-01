@@ -1,7 +1,7 @@
 {
   "currency": "UGX",
   "updated": "2026-11-23",
-  "source": "Mirrors app/plans.py CATALOGUE in the Men-Ions backend. Keep the two in sync.",
+  "source": "Mirrors app/plans.py CATALOGUE in the Menions backend. Keep the two in sync.",
   "plans": [
     { "key": "daily_bronze", "name": "Daily Bronze", "period": "day", "price": 5000, "drops": 2 },
     { "key": "daily_silver", "name": "Daily Silver", "period": "day", "price": 7000, "drops": 3 },

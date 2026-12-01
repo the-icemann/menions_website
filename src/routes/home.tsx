@@ -58,13 +58,13 @@ function Hero({ lowest }: { lowest: number }) {
 
   return (
     <section ref={root} className="relative overflow-hidden bg-ink text-white">
-      <div data-glow className="pointer-events-none absolute -left-32 top-10 size-[36rem] rounded-full bg-vest/15 blur-3xl" aria-hidden="true" />
+      <div data-glow className="pointer-events-none absolute -left-32 top-10 size-[36rem] rounded-full bg-silver/15 blur-3xl" aria-hidden="true" />
       <div className="grain pointer-events-none absolute inset-0 text-white opacity-40" aria-hidden="true" />
       <div className="gutter relative pt-[calc(env(safe-area-inset-top,0px)+7.5rem)] pb-16 sm:pb-24">
         <div className="container-site grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="flex flex-col gap-6">
-            <span data-eyebrow className="flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-vest">
-              <span className="size-1.5 animate-pulse rounded-full bg-vest" /> Kampala · deliveries on WhatsApp
+            <span data-eyebrow className="flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-silver">
+              <span className="size-1.5 animate-pulse rounded-full bg-silver" /> Kampala · deliveries on WhatsApp
             </span>
             <h1 className="text-[2.6rem] font-extrabold leading-[0.98] sm:text-6xl lg:text-7xl">
               <SplitWords text="Your shop's delivery rider, one WhatsApp message away." highlight={["one", "WhatsApp", "message"]} />
@@ -83,7 +83,7 @@ function Hero({ lowest }: { lowest: number }) {
             <dl className="mt-4 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-6">
               {facts.map((f) => (
                 <div data-fact key={f.v} className="flex flex-col gap-1">
-                  <dt className="tabular font-display text-lg font-extrabold text-vest sm:text-2xl">{f.k}</dt>
+                  <dt className="tabular font-display text-lg font-extrabold text-silver sm:text-2xl">{f.k}</dt>
                   <dd className="text-xs leading-snug text-white/60 sm:text-sm">{f.v}</dd>
                 </div>
               ))}
@@ -117,7 +117,7 @@ const OFFER = [
 ]
 
 const WHY = [
-  { icon: SmartphoneIcon, title: "Nothing to install", text: "If you can send a WhatsApp, you can use Men-Ions. So can your customers.", span: "md:col-span-2" },
+  { icon: SmartphoneIcon, title: "Nothing to install", text: "If you can send a WhatsApp, you can use Menions. So can your customers.", span: "md:col-span-2" },
   { icon: BanknoteIcon, title: "We never touch your money", text: "We deliver; you get paid by your customer the way you already do. No cash to chase from riders.", span: "" },
   { icon: KeyRoundIcon, title: "Code-locked handover", text: "A delivery only completes with the customer's 4-digit code. Three wrong tries and it locks.", span: "" },
   { icon: ReceiptTextIcon, title: "Receipts that can't be altered", text: "Every receipt is numbered and sealed into a chain, so no one can quietly change or delete one later.", span: "md:col-span-2" },
@@ -151,7 +151,7 @@ export function HomePage() {
             {OFFER.map((o, i) => (
               <div data-reveal key={o.title} className="group relative flex flex-col gap-4 overflow-hidden rounded-3xl border bg-card p-7">
                 <span className="absolute right-6 top-5 font-mono text-5xl font-medium text-muted-foreground/15">0{i + 1}</span>
-                <span className="grid size-12 place-items-center rounded-2xl bg-vest text-[oklch(0.2_0.06_268)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                <span className="grid size-12 place-items-center rounded-2xl bg-silver text-[oklch(0.2_0.06_268)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                   <o.icon className="size-6" />
                 </span>
                 <h3 className="text-xl font-bold">{o.title}</h3>
@@ -245,7 +245,7 @@ export function ClosingCta() {
   )
   return (
     <section ref={root} className="gutter pb-20 sm:pb-28">
-      <div data-reveal className="container-site relative overflow-hidden rounded-[2rem] bg-vest text-[oklch(0.2_0.06_268)]">
+      <div data-reveal className="container-site relative overflow-hidden rounded-[2rem] metal bg-silver text-[oklch(0.2_0.06_268)]">
         <div data-stripe className="hazard absolute inset-x-0 top-0 h-3" aria-hidden="true" />
         <div className="flex flex-col items-start justify-between gap-8 p-8 pt-12 sm:p-12 sm:pt-16 md:flex-row md:items-end">
           <div className="flex max-w-xl flex-col gap-3">

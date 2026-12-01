@@ -2,6 +2,7 @@ import { useRef } from "react"
 import { CheckCheckIcon, MapPinIcon, ReceiptTextIcon, UserRoundIcon } from "lucide-react"
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
 import { cn } from "@/lib/utils"
+import { LogoMark } from "./logo"
 
 type Msg =
   | { side: "in" | "out"; kind: "text"; text: string; time: string }
@@ -9,7 +10,7 @@ type Msg =
   | { side: "out"; kind: "contact"; name: string; phone: string; time: string }
   | { side: "in"; kind: "receipt"; text: string; code: string; time: string }
 
-// An example conversation between a shop and the Men-Ions assistant (names are illustrative).
+// An example conversation between a shop and the Menions assistant (names are illustrative).
 const SCRIPT: Msg[] = [
   { side: "in", kind: "buttons", text: "👋 Hi Grace! What would you like to do?", buttons: ["Book a delivery", "My orders"], time: "09:12" },
   { side: "out", kind: "text", text: "Book a delivery", time: "09:12" },
@@ -62,7 +63,7 @@ function Bubble({ m }: { m: Msg }) {
   if (m.kind === "receipt")
     return (
       <div data-msg data-side={m.side} className={cn(base, side)}>
-        <div className="mb-1.5 flex items-center gap-2 rounded-lg bg-vest/25 px-2 py-1.5">
+        <div className="mb-1.5 flex items-center gap-2 rounded-lg bg-silver/25 px-2 py-1.5">
           <ReceiptTextIcon className="size-4 shrink-0" />
           <span className="font-mono text-[11px] font-medium">{m.code}</span>
         </div>
@@ -123,15 +124,17 @@ export function PhoneDemo({ className }: { className?: string }) {
   return (
     <div ref={root} className={cn("relative mx-auto w-full max-w-[19rem]", className)}>
       {/* floating location chip */}
-      <div data-pin className="absolute -left-10 bottom-16 z-10 hidden items-center gap-2 rounded-full bg-vest px-3 py-2 text-xs font-bold text-[oklch(0.2_0.06_268)] shadow-lg sm:flex">
+      <div data-pin className="absolute -left-10 bottom-16 z-10 hidden items-center gap-2 rounded-full bg-silver px-3 py-2 text-xs font-bold text-[oklch(0.2_0.06_268)] shadow-lg sm:flex">
         <MapPinIcon className="size-4" /> Location shared
       </div>
       <div className="rounded-[2.6rem] bg-[oklch(0.16_0.02_268)] p-2.5 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)] ring-1 ring-white/10">
         <div className="relative overflow-hidden rounded-[2.1rem] bg-chat-bg">
           <div className="flex items-center gap-2.5 bg-[oklch(0.42_0.08_165)] px-4 pb-3 pt-6 text-white">
-            <span className="grid size-9 place-items-center rounded-full bg-vest font-display text-sm font-extrabold text-[oklch(0.2_0.06_268)]">M</span>
+            <span className="grid size-9 place-items-center rounded-full bg-ink text-silver">
+              <LogoMark className="h-4" />
+            </span>
             <span className="flex flex-col leading-tight">
-              <span className="text-sm font-semibold">Men-Ions</span>
+              <span className="text-sm font-semibold">Menions</span>
               <span className="text-[11px] text-white/75">Business account</span>
             </span>
           </div>

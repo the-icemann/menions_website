@@ -9,7 +9,7 @@ export function SplitWords({ text, className, highlight }: { text: string; class
         return (
           <Fragment key={i}>
             <span className="inline-block overflow-hidden pb-[0.12em] -mb-[0.12em] align-bottom">
-              <span data-word className={`inline-block ${hot ? "text-vest" : ""} ${className ?? ""}`}>
+              <span data-word className={`inline-block ${hot ? "text-silver" : ""} ${className ?? ""}`}>
                 {word}
               </span>
             </span>{" "}

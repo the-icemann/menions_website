@@ -7,13 +7,13 @@ import { cn } from "@/lib/utils"
 type Props = {
   children?: React.ReactNode
   message?: string
-  variant?: "vest" | "whatsapp" | "default" | "outline"
+  variant?: "silver" | "whatsapp" | "default" | "outline"
   size?: "default" | "lg" | "sm"
   className?: string
 }
 
 /** Opens a chat with the business number. Until the number is set, it goes to the contact page. */
-export function WhatsAppCta({ children = "Start on WhatsApp", message = "Hi Men-Ions, I'd like to register my shop.", variant = "vest", size = "lg", className }: Props) {
+export function WhatsAppCta({ children = "Start on WhatsApp", message = "Hi Menions, I'd like to register my shop.", variant = "silver", size = "lg", className }: Props) {
   const href = whatsappLink(message)
   const content = (
     <>

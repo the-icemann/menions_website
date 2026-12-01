@@ -3,33 +3,35 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Brand: night-road ink + hi-vis vest yellow. Display: Bricolage Grotesque. Body: Instrument Sans. Codes: JetBrains Mono. */
+/* Brand: deep navy + brushed silver, taken from the logo. Display: Bricolage Grotesque. Body: Instrument Sans. Codes: JetBrains Mono. */
 :root {
   --radius: 0.85rem;
-  --background: oklch(0.982 0.004 264);
-  --foreground: oklch(0.2 0.06 268);
+  --background: oklch(0.982 0.004 260);
+  --foreground: oklch(0.2 0.06 266);
   --card: oklch(1 0 0);
-  --card-foreground: oklch(0.2 0.06 268);
+  --card-foreground: oklch(0.2 0.06 266);
   --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.2 0.06 268);
-  --primary: oklch(0.24 0.07 268);
-  --primary-foreground: oklch(0.98 0.005 264);
-  --secondary: oklch(0.95 0.01 264);
-  --secondary-foreground: oklch(0.24 0.07 268);
-  --muted: oklch(0.95 0.008 264);
-  --muted-foreground: oklch(0.48 0.03 266);
-  --accent: oklch(0.86 0.17 88);
-  --accent-foreground: oklch(0.2 0.06 268);
+  --popover-foreground: oklch(0.2 0.06 266);
+  --primary: oklch(0.22 0.075 266);
+  --primary-foreground: oklch(0.98 0.004 260);
+  --secondary: oklch(0.95 0.008 260);
+  --secondary-foreground: oklch(0.22 0.075 266);
+  --muted: oklch(0.95 0.006 260);
+  --muted-foreground: oklch(0.48 0.025 262);
+  --accent: oklch(0.87 0.012 255);
+  --accent-foreground: oklch(0.2 0.06 266);
   --destructive: oklch(0.58 0.22 27);
-  --border: oklch(0.9 0.012 264);
-  --input: oklch(0.9 0.012 264);
-  --ring: oklch(0.7 0.15 88);
+  --border: oklch(0.9 0.01 260);
+  --input: oklch(0.9 0.01 260);
+  --ring: oklch(0.5 0.1 262);
   /* brand extras */
-  --ink: oklch(0.24 0.07 268);
-  --ink-2: oklch(0.31 0.08 268);
-  --vest: oklch(0.86 0.17 88);
-  --vest-soft: oklch(0.96 0.06 92);
-  --road: oklch(0.72 0.02 264);
+  --ink: oklch(0.21 0.075 266);
+  --ink-2: oklch(0.28 0.08 266);
+  --silver: oklch(0.87 0.012 255);
+  --silver-soft: oklch(0.955 0.008 255);
+  /* silver that stays readable on light surfaces (lines, icons, progress) */
+  --steel: oklch(0.55 0.03 258);
+  --road: oklch(0.72 0.02 260);
   --wa: oklch(0.72 0.17 152);
   --bubble-in: oklch(1 0 0);
   --bubble-out: oklch(0.93 0.07 145);
@@ -37,28 +39,29 @@
 }
 
 .dark {
-  --background: oklch(0.15 0.035 268);
-  --foreground: oklch(0.95 0.01 264);
-  --card: oklch(0.2 0.045 268);
-  --card-foreground: oklch(0.95 0.01 264);
-  --popover: oklch(0.2 0.045 268);
-  --popover-foreground: oklch(0.95 0.01 264);
-  --primary: oklch(0.86 0.17 88);
-  --primary-foreground: oklch(0.2 0.06 268);
-  --secondary: oklch(0.25 0.045 268);
-  --secondary-foreground: oklch(0.95 0.01 264);
-  --muted: oklch(0.24 0.04 268);
-  --muted-foreground: oklch(0.72 0.03 264);
-  --accent: oklch(0.86 0.17 88);
-  --accent-foreground: oklch(0.2 0.06 268);
+  --background: oklch(0.14 0.045 266);
+  --foreground: oklch(0.95 0.008 255);
+  --card: oklch(0.19 0.05 266);
+  --card-foreground: oklch(0.95 0.008 255);
+  --popover: oklch(0.19 0.05 266);
+  --popover-foreground: oklch(0.95 0.008 255);
+  --primary: oklch(0.87 0.012 255);
+  --primary-foreground: oklch(0.2 0.06 266);
+  --secondary: oklch(0.24 0.05 266);
+  --secondary-foreground: oklch(0.95 0.008 255);
+  --muted: oklch(0.23 0.045 266);
+  --muted-foreground: oklch(0.72 0.025 258);
+  --accent: oklch(0.87 0.012 255);
+  --accent-foreground: oklch(0.2 0.06 266);
   --destructive: oklch(0.65 0.2 25);
-  --border: oklch(0.3 0.04 268);
-  --input: oklch(0.32 0.04 268);
-  --ring: oklch(0.75 0.15 88);
-  --ink: oklch(0.11 0.03 268);
-  --ink-2: oklch(0.19 0.045 268);
-  --vest-soft: oklch(0.3 0.06 90);
-  --road: oklch(0.45 0.03 264);
+  --border: oklch(0.3 0.045 266);
+  --input: oklch(0.32 0.045 266);
+  --ring: oklch(0.8 0.02 255);
+  --ink: oklch(0.1 0.035 266);
+  --ink-2: oklch(0.18 0.05 266);
+  --silver-soft: oklch(0.26 0.035 262);
+  --steel: oklch(0.85 0.012 255);
+  --road: oklch(0.45 0.03 260);
   --bubble-in: oklch(0.27 0.03 250);
   --bubble-out: oklch(0.38 0.07 160);
   --chat-bg: oklch(0.19 0.02 250);
@@ -92,8 +95,9 @@
   --color-ring: var(--ring);
   --color-ink: var(--ink);
   --color-ink-2: var(--ink-2);
-  --color-vest: var(--vest);
-  --color-vest-soft: var(--vest-soft);
+  --color-silver: var(--silver);
+  --color-silver-soft: var(--silver-soft);
+  --color-steel: var(--steel);
   --color-road: var(--road);
   --color-wa: var(--wa);
   --color-bubble-in: var(--bubble-in);
@@ -119,7 +123,7 @@
     text-wrap: balance;
   }
   ::selection {
-    background: var(--vest);
+    background: var(--silver);
     color: oklch(0.2 0.06 268);
   }
 }
@@ -139,7 +143,17 @@
     @apply mx-auto w-full max-w-6xl;
   }
   .hazard {
-    background-image: repeating-linear-gradient(-45deg, var(--vest) 0 10px, var(--ink) 10px 20px);
+    background-image: repeating-linear-gradient(-45deg, var(--silver) 0 10px, var(--ink) 10px 20px);
+  }
+  /* brushed-metal finish, like the logo lettering */
+  .metal {
+    background-image: linear-gradient(
+      135deg,
+      oklch(0.94 0.005 255) 0%,
+      oklch(0.82 0.014 255) 38%,
+      oklch(0.93 0.006 255) 62%,
+      oklch(0.79 0.016 255) 100%
+    );
   }
   .grain {
     background-image: radial-gradient(color-mix(in oklch, currentColor 14%, transparent) 1px, transparent 1px);

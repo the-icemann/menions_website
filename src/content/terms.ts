@@ -1,5 +1,5 @@
 /**
- * Terms of service. Written from how the Men-Ions system actually behaves (see the backend
+ * Terms of service. Written from how the Menions system actually behaves (see the backend
  * README "Assumptions" and app/plans.py, app/orders.py). DRAFT: have a lawyer review it
  * before publishing, especially "Liability" and "Prohibited items".
  */
@@ -10,9 +10,9 @@ export type TermsSection = { id: string; title: string; body: string[] }
 export const terms: TermsSection[] = [
   {
     id: "service",
-    title: "1. What Men-Ions does",
+    title: "1. What Menions does",
     body: [
-      "Men-Ions is a boda delivery service for businesses in Kampala. A merchant books a delivery on WhatsApp, the customer shares where they are, and one of our riders collects the parcel from the merchant and delivers it.",
+      "Menions is a boda delivery service for businesses in Kampala. A merchant books a delivery on WhatsApp, the customer shares where they are, and one of our riders collects the parcel from the merchant and delivers it.",
       "We only deliver. We do not sell, collect payment for, or hold money for the goods we carry. Payment for goods is agreed directly between the merchant and their customer.",
     ],
   },
@@ -20,7 +20,7 @@ export const terms: TermsSection[] = [
     id: "accounts",
     title: "2. Merchant accounts",
     body: [
-      "To use Men-Ions a business registers on WhatsApp with its shop name, owner name, what it sells, a pickup location and a landmark. The WhatsApp number used to register is the account.",
+      "To use Menions a business registers on WhatsApp with its shop name, owner name, what it sells, a pickup location and a landmark. The WhatsApp number used to register is the account.",
       "You must give accurate details and keep your pickup location up to date. We may suspend an account that gives false information, misuses the service or breaks these terms.",
     ],
   },
@@ -105,7 +105,7 @@ export const terms: TermsSection[] = [
     id: "changes",
     title: "12. Changes to these terms",
     body: [
-      "We may update these terms. The version and date at the top of this page show when they last changed. Continuing to use Men-Ions after a change means you accept the updated terms.",
+      "We may update these terms. The version and date at the top of this page show when they last changed. Continuing to use Menions after a change means you accept the updated terms.",
     ],
   },
 ]

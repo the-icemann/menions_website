@@ -28,7 +28,7 @@ export function Ticker() {
   const row = ITEMS.map((t) => (
     <span key={t} className="flex shrink-0 items-center gap-6 px-3 font-display text-xl font-bold sm:text-2xl">
       {t}
-      <span className="size-2.5 rotate-45 bg-vest" aria-hidden="true" />
+      <span className="size-2.5 rotate-45 bg-steel" aria-hidden="true" />
     </span>
   ))
   return (

@@ -36,7 +36,7 @@ const ROLES = [
     icon: PackageOpenIcon,
     intro: "Nothing to sign up for. Just WhatsApp.",
     steps: [
-      ["Share your location", "You get a message from Men-Ions about your parcel. Tap Send location, or 📎 → Location."],
+      ["Share your location", "You get a message from Menions about your parcel. Tap Send location, or 📎 → Location."],
       ["Add directions", "Optional: tell the rider the gate colour, the floor, or a nearby landmark."],
       ["Get your code", "When the rider sets off you receive their name, number, an arrival estimate and a 4-digit delivery code."],
       ["Hand over the code", "Give the code only once the parcel is in your hands. You get your own delivery receipt."],
@@ -68,7 +68,7 @@ function Timeline() {
           gsap.fromTo(
             node,
             { scale: 0.6, backgroundColor: "var(--muted)", color: "var(--muted-foreground)" },
-            { scale: 1, backgroundColor: "var(--vest)", color: "oklch(0.2 0.06 268)", duration: 0.4, ease: "back.out(2.5)", scrollTrigger: { trigger: node, start: "top 65%", toggleActions: "play none none reverse" } }
+            { scale: 1, backgroundColor: "var(--silver)", color: "oklch(0.2 0.06 268)", duration: 0.4, ease: "back.out(2.5)", scrollTrigger: { trigger: node, start: "top 65%", toggleActions: "play none none reverse" } }
           )
         })
       })
@@ -79,10 +79,10 @@ function Timeline() {
   return (
     <ol ref={root} className="relative flex flex-col gap-10 pl-16 sm:pl-20">
       <span className="absolute bottom-6 left-[1.4rem] top-6 w-[3px] rounded-full bg-border sm:left-[1.9rem]" aria-hidden="true" />
-      <span data-line className="absolute bottom-6 left-[1.4rem] top-6 w-[3px] origin-top rounded-full bg-vest sm:left-[1.9rem]" aria-hidden="true" />
+      <span data-line className="absolute bottom-6 left-[1.4rem] top-6 w-[3px] origin-top rounded-full bg-steel sm:left-[1.9rem]" aria-hidden="true" />
       {ONBOARDING.map((s, i) => (
         <li key={s.title} data-reveal className="relative flex flex-col gap-1.5">
-          <span data-node className="absolute -left-16 top-0 grid size-12 place-items-center rounded-full bg-vest font-display text-lg font-extrabold text-[oklch(0.2_0.06_268)] sm:-left-20 sm:size-16 sm:text-2xl">
+          <span data-node className="absolute -left-16 top-0 grid size-12 place-items-center rounded-full bg-silver font-display text-lg font-extrabold text-[oklch(0.2_0.06_268)] sm:-left-20 sm:size-16 sm:text-2xl">
             {i + 1}
           </span>
           <h3 className="pt-2 text-2xl font-bold sm:pt-4">{s.title}</h3>
@@ -172,7 +172,7 @@ export function HowItWorksPage() {
             ["Three receipts per delivery", "The shop, the customer and the rider each get their own copy, sent straight to WhatsApp."],
             ["Office on standby", "Our dispatch team watches for failed deliveries and locked codes, and steps in to reschedule or reassign."],
           ].map(([t, d]) => (
-            <div data-reveal key={t} className="flex flex-col gap-2 border-t-4 border-vest pt-5">
+            <div data-reveal key={t} className="flex flex-col gap-2 border-t-4 border-steel pt-5">
               <h3 className="text-xl font-bold">{t}</h3>
               <p className="leading-relaxed text-muted-foreground">{d}</p>
             </div>

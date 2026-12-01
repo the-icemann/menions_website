@@ -28,9 +28,9 @@ export function TermsPage() {
 
   return (
     <div ref={root}>
-      <PageHero eyebrow="Terms of service" title="The rules of the road." highlight={["road."]} lede={`How Men-Ions plans, bookings, deliveries and receipts work. ${TERMS_VERSION}.`} />
+      <PageHero eyebrow="Terms of service" title="The rules of the road." highlight={["road."]} lede={`How Menions plans, bookings, deliveries and receipts work. ${TERMS_VERSION}.`} />
       <div className="sticky top-0 z-30 h-1 bg-transparent" aria-hidden="true">
-        <div data-progress className="h-full origin-left scale-x-0 bg-vest" />
+        <div data-progress className="h-full origin-left scale-x-0 bg-steel" />
       </div>
 
       <section className="gutter py-16 sm:py-20">
@@ -43,7 +43,7 @@ export function TermsPage() {
                     href={`#${t.id}`}
                     className={cn(
                       "-ml-px block border-l-2 py-1.5 pl-4 text-sm transition-colors",
-                      active === t.id ? "border-vest font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
+                      active === t.id ? "border-steel font-semibold text-foreground" : "border-transparent text-muted-foreground hover:text-foreground"
                     )}
                   >
                     {t.title.replace(/^\d+\.\s*/, "")}
@@ -54,7 +54,7 @@ export function TermsPage() {
           </nav>
 
           <article data-terms className="flex min-w-0 max-w-3xl flex-col gap-12">
-            <div className="flex gap-3 rounded-2xl border border-vest bg-vest-soft p-5 text-sm leading-relaxed">
+            <div className="flex gap-3 rounded-2xl border border-steel/40 bg-silver-soft p-5 text-sm leading-relaxed">
               <FileWarningIcon className="mt-0.5 size-5 shrink-0" />
               <p>
                 <strong>Draft for review.</strong> These terms describe how the service works today. They are not final until reviewed by a lawyer; section 10 in particular still needs legal advice.
