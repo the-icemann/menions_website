@@ -10,7 +10,7 @@ const buttonVariants = cva(
     variants: {
       variant: {
         default: "bg-primary text-primary-foreground shadow-xs hover:bg-primary/90",
-        vest: "bg-vest text-[oklch(0.2_0.06_268)] shadow-[0_6px_0_-1px_oklch(0.2_0.06_268/0.9)] hover:shadow-[0_3px_0_-1px_oklch(0.2_0.06_268/0.9)] hover:translate-y-[2px]",
+        silver: "metal bg-silver text-[oklch(0.2_0.06_268)] shadow-[0_6px_0_-1px_oklch(0.2_0.06_268/0.9)] hover:shadow-[0_3px_0_-1px_oklch(0.2_0.06_268/0.9)] hover:translate-y-[2px]",
         whatsapp: "bg-wa text-white shadow-xs hover:brightness-105",
         destructive: "bg-destructive text-white shadow-xs hover:bg-destructive/90",
         outline: "border bg-background shadow-xs hover:bg-accent/30 hover:text-foreground",

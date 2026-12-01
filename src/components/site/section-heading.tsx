@@ -6,7 +6,7 @@ export function SectionHeading({ eyebrow, title, lede, align = "left", className
   return (
     <div className={cn("flex max-w-2xl flex-col gap-3", align === "center" && "mx-auto items-center text-center", className)}>
       {eyebrow && (
-        <span data-reveal className={cn("font-mono text-xs uppercase tracking-[0.18em]", invert ? "text-vest" : "text-muted-foreground")}>
+        <span data-reveal className={cn("font-mono text-xs uppercase tracking-[0.18em]", invert ? "text-silver" : "text-muted-foreground")}>
           {eyebrow}
         </span>
       )}

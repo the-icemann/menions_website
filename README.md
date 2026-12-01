@@ -1,6 +1,6 @@
-# Men-Ions website
+# Menions website
 
-The public site for Men-Ions: what we do, how it works, plans, terms and contact.
+The public site for Menions: what we do, how it works, plans, terms and contact.
 
 Stack: Vite + React 19 + TypeScript, Tailwind CSS v4, shadcn/ui (new-york, in `src/components/ui`),
 TanStack Router (routes, typed search params) and TanStack Query (plan data), GSAP + ScrollTrigger

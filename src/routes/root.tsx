@@ -12,7 +12,7 @@ export function RootLayout() {
   const main = useRef<HTMLElement>(null)
   const wipe = useRef<HTMLDivElement>(null)
 
-  // Page change: a yellow wipe sweeps across, the new page fades up, and scroll positions are recalculated.
+  // Page change: a silver wipe sweeps across, the new page fades up, and scroll positions are recalculated.
   useGSAP(
     () => {
       const mm = gsap.matchMedia()
@@ -33,10 +33,10 @@ export function RootLayout() {
 
   return (
     <div className="flex min-h-svh flex-col">
-      <a href="#main" className="sr-only z-50 rounded-full bg-vest px-4 py-2 font-semibold text-[oklch(0.2_0.06_268)] focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
+      <a href="#main" className="sr-only z-50 rounded-full bg-silver px-4 py-2 font-semibold text-[oklch(0.2_0.06_268)] focus:not-sr-only focus:fixed focus:left-4 focus:top-4">
         Skip to content
       </a>
-      <div ref={wipe} className="pointer-events-none fixed inset-0 z-[60] origin-right scale-x-0 bg-vest" aria-hidden="true" />
+      <div ref={wipe} className="pointer-events-none fixed inset-0 z-[60] origin-right scale-x-0 bg-silver" aria-hidden="true" />
       <Header />
       <main id="main" ref={main} className="flex-1">
         <Outlet />
@@ -49,7 +49,7 @@ export function RootLayout() {
 export function NotFound() {
   return (
     <PageHero eyebrow="Error 404 · wrong turn" title="This address isn't on our map." highlight={["map"]} lede="The page you're looking for doesn't exist or has moved.">
-      <Button asChild variant="vest" size="lg">
+      <Button asChild variant="silver" size="lg">
         <Link to="/">
           <ArrowLeftIcon /> Back to the start
         </Link>

@@ -14,37 +14,37 @@ export function Footer() {
             <p className="text-white/70">{site.tagline} We deliver; you keep selling.</p>
           </div>
           <div className="flex flex-col gap-3">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-vest">Pages</span>
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-silver">Pages</span>
             {NAV.map((n) => (
-              <Link key={n.to} to={n.to} className="w-fit text-white/80 transition-colors hover:text-vest">
+              <Link key={n.to} to={n.to} className="w-fit text-white/80 transition-colors hover:text-silver">
                 {n.label}
               </Link>
             ))}
           </div>
           <div className="flex flex-col gap-3 text-white/80">
-            <span className="font-mono text-xs uppercase tracking-[0.18em] text-vest">Find us</span>
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-silver">Find us</span>
             <span>{site.address}</span>
             {site.hours && <span>{site.hours}</span>}
             {displayNumber("inquiries") && (
-              <a href={whatsappLink("Hi Men-Ions!", "inquiries")!} target="_blank" rel="noreferrer" className="tabular w-fit transition-colors hover:text-vest">
+              <a href={whatsappLink("Hi Menions!", "inquiries")!} target="_blank" rel="noreferrer" className="tabular w-fit transition-colors hover:text-silver">
                 Questions: {displayNumber("inquiries")}
               </a>
             )}
             {displayNumber("service") && (
-              <a href={whatsappLink("Hi Men-Ions!")!} target="_blank" rel="noreferrer" className="tabular w-fit transition-colors hover:text-vest">
+              <a href={whatsappLink("Hi Menions!")!} target="_blank" rel="noreferrer" className="tabular w-fit transition-colors hover:text-silver">
                 Bookings: {displayNumber("service")}
               </a>
             )}
             {site.phone && <span className="tabular">{site.phone}</span>}
             {site.email && (
-              <a href={`mailto:${site.email}`} className="w-fit break-all transition-colors hover:text-vest">
+              <a href={`mailto:${site.email}`} className="w-fit break-all transition-colors hover:text-silver">
                 {site.email}
               </a>
             )}
           </div>
         </div>
         <div className="container-site mt-12 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-sm text-white/50 sm:flex-row">
-          <span>© {new Date().getFullYear()} Men-Ions. Kampala, Uganda.</span>
+          <span>© {new Date().getFullYear()} Menions. Kampala, Uganda.</span>
           <span>Bookings, tracking and receipts all happen on WhatsApp.</span>
         </div>
       </div>

@@ -13,7 +13,7 @@ import { cn } from "@/lib/utils"
 
 export const TOPICS = [
   { id: "merchant", label: "Register my shop" },
-  { id: "rider", label: "Ride with Men-Ions" },
+  { id: "rider", label: "Ride with Menions" },
   { id: "delivery", label: "A delivery" },
   { id: "billing", label: "Plans & payment" },
   { id: "other", label: "Something else" },
@@ -36,7 +36,7 @@ export function ContactPage() {
 
   const topicLabel = TOPICS.find((t) => t.id === topic)!.label
   const composed = useMemo(
-    () => [`Hi Men-Ions! (${topicLabel})`, name && `Name: ${name}`, business && `Business: ${business}`, message].filter(Boolean).join("\n"),
+    () => [`Hi Menions! (${topicLabel})`, name && `Name: ${name}`, business && `Business: ${business}`, message].filter(Boolean).join("\n"),
     [topicLabel, name, business, message]
   )
   const waHref = whatsappLink(composed, "inquiries")
@@ -46,8 +46,8 @@ export function ContactPage() {
   }, { scope: form, dependencies: [topic] })
 
   const channels = [
-    { icon: MessageCircleIcon, label: "Questions (WhatsApp, answered by our team)", value: displayNumber("inquiries"), href: whatsappLink("Hi Men-Ions!", "inquiries") },
-    { icon: BikeIcon, label: "Register & book (Men-Ions WhatsApp assistant)", value: displayNumber("service"), href: whatsappLink("Hi Men-Ions, I'd like to register my shop.") },
+    { icon: MessageCircleIcon, label: "Questions (WhatsApp, answered by our team)", value: displayNumber("inquiries"), href: whatsappLink("Hi Menions!", "inquiries") },
+    { icon: BikeIcon, label: "Register & book (Menions WhatsApp assistant)", value: displayNumber("service"), href: whatsappLink("Hi Menions, I'd like to register my shop.") },
     { icon: PhoneIcon, label: "Call us", value: site.phone, href: site.phone ? `tel:${site.phone.replace(/\s/g, "")}` : null },
     { icon: MailIcon, label: "Email", value: site.email, href: site.email ? `mailto:${site.email}` : null },
     { icon: MapPinIcon, label: "Based in", value: site.address, href: null },
@@ -77,7 +77,7 @@ export function ContactPage() {
 
   return (
     <div ref={page}>
-      <PageHero eyebrow="Contact" title="Talk to a person, on the app you already use." highlight={["person,"]} lede="Questions go to our team on WhatsApp. Write your message here and we'll open the chat for you. To register your shop or book a delivery, message the Men-Ions assistant directly." />
+      <PageHero eyebrow="Contact" title="Talk to a person, on the app you already use." highlight={["person,"]} lede="Questions go to our team on WhatsApp. Write your message here and we'll open the chat for you. To register your shop or book a delivery, message the Menions assistant directly." />
 
       <section className="gutter py-20 sm:py-24">
         <div className="container-site grid gap-10 lg:grid-cols-[0.9fr_1.1fr] lg:gap-14">
@@ -85,7 +85,7 @@ export function ContactPage() {
             {channels.filter((c) => c.value).map((c) => {
               const body = (
                 <>
-                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-vest text-[oklch(0.2_0.06_268)]">
+                  <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-silver text-[oklch(0.2_0.06_268)]">
                     <c.icon className="size-5" />
                   </span>
                   <span className="flex min-w-0 flex-col">

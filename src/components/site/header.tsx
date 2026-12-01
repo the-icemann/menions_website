@@ -44,7 +44,7 @@ export function Header() {
     >
       <div className="gutter">
         <div className="container-site flex h-16 items-center justify-between gap-4">
-          <Link to="/" className="rounded-md text-white outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 group-data-[scrolled]/header:text-foreground" aria-label="Men-Ions home">
+          <Link to="/" className="rounded-md text-white outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 group-data-[scrolled]/header:text-foreground" aria-label="Menions home">
             <Logo />
           </Link>
 
@@ -59,7 +59,7 @@ export function Header() {
                 {({ isActive }) => (
                   <>
                     {item.label}
-                    {isActive && <span className="absolute inset-x-3.5 -bottom-0.5 h-[3px] rounded-full bg-vest" />}
+                    {isActive && <span className="absolute inset-x-3.5 -bottom-0.5 h-[3px] rounded-full bg-silver group-data-[scrolled]/header:bg-steel" />}
                   </>
                 )}
               </Link>

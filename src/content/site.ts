@@ -3,11 +3,11 @@
  * so the site never shows a made-up number.
  */
 export const site = {
-  name: "Men-Ions",
+  name: "Menions",
   tagline: "Boda deliveries for Kampala shops, booked on WhatsApp.",
   city: "Kampala, Uganda",
   /**
-   * The Men-Ions service number: the WhatsApp assistant that registers shops and takes bookings.
+   * The Menions service number: the WhatsApp assistant that registers shops and takes bookings.
    * Digits only. Same number as WHATSAPP_DISPLAY_NUMBER in the backend.
    */
   whatsappNumber: "256772130581" as string | null,

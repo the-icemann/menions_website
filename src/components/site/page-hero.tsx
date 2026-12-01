@@ -25,11 +25,11 @@ export function PageHero({ eyebrow, title, highlight, lede, children }: Props) {
   )
   return (
     <section ref={root} className="relative overflow-hidden bg-ink text-white">
-      <div data-glow className="pointer-events-none absolute -right-40 -top-40 size-[32rem] rounded-full bg-vest/20 blur-3xl" aria-hidden="true" />
+      <div data-glow className="pointer-events-none absolute -right-40 -top-40 size-[32rem] rounded-full bg-silver/20 blur-3xl" aria-hidden="true" />
       <div className="grain pointer-events-none absolute inset-0 text-white opacity-40" aria-hidden="true" />
       <div className="gutter relative pt-[calc(env(safe-area-inset-top,0px)+8rem)] pb-16 sm:pb-20">
         <div className="container-site flex flex-col gap-5">
-          <span data-eyebrow className="font-mono text-xs uppercase tracking-[0.2em] text-vest">
+          <span data-eyebrow className="font-mono text-xs uppercase tracking-[0.2em] text-silver">
             {eyebrow}
           </span>
           <h1 className="max-w-4xl text-4xl font-extrabold leading-[1.02] sm:text-5xl md:text-6xl">

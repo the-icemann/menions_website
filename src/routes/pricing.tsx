@@ -114,7 +114,7 @@ export function PricingPage() {
             <ul className="flex flex-col gap-3">
               {INCLUDED.map((i) => (
                 <li key={i} className="flex gap-3 text-white/85">
-                  <CheckIcon className="mt-0.5 size-5 shrink-0 text-vest" /> {i}
+                  <CheckIcon className="mt-0.5 size-5 shrink-0 text-silver" /> {i}
                 </li>
               ))}
             </ul>
@@ -137,5 +137,5 @@ function ComparisonBar({ width }: { width: number }) {
     })
     return () => mm.revert()
   })
-  return <span ref={ref} className="absolute inset-y-0 left-0 origin-left rounded-lg bg-vest" style={{ width: `${width}%` }} />
+  return <span ref={ref} className="absolute inset-y-0 left-0 origin-left rounded-lg metal bg-silver" style={{ width: `${width}%` }} />
 }

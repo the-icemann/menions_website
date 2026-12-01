@@ -41,7 +41,7 @@ export function PlanFinder({ catalogue }: { catalogue: PlanCatalogue }) {
       <div className="flex flex-col gap-6">
         <div className="flex flex-col gap-2">
           <span className="flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">
-            <SparklesIcon className="size-4 text-vest" /> Plan finder
+            <SparklesIcon className="size-4 text-steel" /> Plan finder
           </span>
           <h3 className="text-2xl font-extrabold sm:text-3xl">How many deliveries a day?</h3>
           <p className="text-muted-foreground">Slide to your usual day. We suggest the same plan our WhatsApp assistant would.</p>
@@ -72,7 +72,7 @@ export function PlanFinder({ catalogue }: { catalogue: PlanCatalogue }) {
             <span className="tabular font-semibold">{covers}%</span>
           </div>
           <div className="h-3 overflow-hidden rounded-full bg-background">
-            <div data-meter className="h-full origin-left scale-x-0 rounded-full bg-vest" />
+            <div data-meter className="h-full origin-left scale-x-0 rounded-full bg-steel" />
           </div>
           <p className="text-sm text-muted-foreground">
             At {perDay} a day, {plan.drops} deliveries last about <span className="tabular font-semibold text-foreground">{coversDays < 1 ? "less than a day" : `${Math.floor(coversDays)} day${Math.floor(coversDays) === 1 ? "" : "s"}`}</span>

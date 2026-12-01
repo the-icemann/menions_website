@@ -12,7 +12,7 @@ export const faq = [
     a: "No. We only deliver. Payment for your goods stays between you and your customer, so there is no cash to reconcile with us.",
   },
   {
-    q: "What if my customer has never chatted with Men-Ions?",
+    q: "What if my customer has never chatted with Menions?",
     a: "After you book, we send you a link to forward to your customer. When they tap it, WhatsApp opens a chat with us, and they can share their location in one tap.",
   },
   {
