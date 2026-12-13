@@ -24,6 +24,8 @@ Because routing happens in the browser, the host must send `index.html` for unkn
 1. **Contact details**: `src/content/site.ts`. WhatsApp number, phone, email and office hours are
    `null` and show as "Coming soon" until filled in. Once `whatsappNumber` is set, every
    "Start on WhatsApp" button opens a chat and the contact form sends straight to WhatsApp.
+   `momoPayNumber` is where shops send plan payments (MOMO_PAY_NUMBER in the backend); when pawaPay
+   PIN prompts go live, update the payment wording in `src/content/faq.ts` and `src/routes/how-it-works.tsx`.
 2. **Terms**: `src/content/terms.ts` is a draft written from how the backend behaves. Have a lawyer
    review it (section 10, liability, is a placeholder) and remove the draft notice in
    `src/routes/terms.tsx`.

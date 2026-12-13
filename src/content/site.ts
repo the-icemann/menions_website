@@ -11,6 +11,11 @@ export const site = {
    * Digits only. Same number as WHATSAPP_DISPLAY_NUMBER in the backend.
    */
   whatsappNumber: "256772130581" as string | null,
+  /**
+   * Where shops send plan payments by Mobile Money (MTN or Airtel), as it should be displayed.
+   * Same number as MOMO_PAY_NUMBER in the backend. null hides it.
+   */
+  momoPayNumber: "0772 130581" as string | null,
   /** WhatsApp for questions answered by a person (the contact form sends here). Digits only. */
   inquiriesWhatsapp: "256769850857" as string | null,
   /** Phone number for calls, as it should be displayed, e.g. "+256 7XX XXX XXX". */

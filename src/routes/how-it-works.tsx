@@ -4,6 +4,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { PageHero } from "@/components/site/page-hero"
 import { SectionHeading } from "@/components/site/section-heading"
 import { WhatsAppCta } from "@/components/site/whatsapp-cta"
+import { site } from "@/content/site"
 import { useReveal } from "@/hooks/use-reveal"
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
 import { ClosingCta } from "./home"
@@ -12,7 +13,7 @@ const ONBOARDING = [
   { title: "Say hi on WhatsApp", text: "Message our number and agree to the privacy notice. The assistant asks for your shop name, owner, what you sell and how many deliveries you expect a day." },
   { title: "Drop your pickup pin", text: "Share your shop's location and add a landmark, building or floor so riders walk straight in. Then send 1 to 3 photos of what you sell." },
   { title: "Choose a plan", text: "Daily, weekly, monthly, or the No-Expiry Bundle. We recommend one based on your expected deliveries." },
-  { title: "Pay with a PIN prompt", text: "Tap Pay from this phone and enter your MTN or Airtel Mobile Money PIN. Prefer to send it yourself? Pay by hand with the reference we give you." },
+  { title: "Pay by Mobile Money", text: `Send the amount by MTN or Airtel Mobile Money to ${site.momoPayNumber ?? "our Menions number"} with the payment reference we give you, then tap I've paid.` },
   { title: "Quick review, then start booking", text: "We check new shops before the first plan starts. Once approved, your plan starts and the menu opens. Renewals start straight away." },
 ]
 
@@ -138,7 +139,7 @@ export function HowItWorksPage() {
       <section className="gutter py-20 sm:py-28">
         <div className="container-site grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading eyebrow="For shops" title="From hello to first booking." lede="Most shops are set up the same day. Your plan starts once the payment is in and we have approved your shop." />
+            <SectionHeading eyebrow="For shops" title="From hello to first booking." lede="Most shops are set up the same day. Your plan starts once we have confirmed your payment and approved your shop." />
             <WhatsAppCta className="w-fit" />
           </div>
           <Timeline />
