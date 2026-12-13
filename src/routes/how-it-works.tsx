@@ -9,11 +9,11 @@ import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
 import { ClosingCta } from "./home"
 
 const ONBOARDING = [
-  { title: "Say hi on WhatsApp", text: "Message our number. The assistant asks for your shop name, owner, what you sell and how many deliveries you expect a day." },
-  { title: "Drop your pickup pin", text: "Share your shop's location and add a landmark, building or floor so riders walk straight in." },
-  { title: "Choose a plan", text: "Pick daily, weekly or monthly. We recommend one based on your expected deliveries." },
-  { title: "Pay by Mobile Money", text: "Send the amount with the payment reference we give you, then tap I've paid. You get an EFRIS receipt." },
-  { title: "Start booking", text: "Once we confirm the payment your plan starts and the menu opens. Your first delivery is one tap away." },
+  { title: "Say hi on WhatsApp", text: "Message our number and agree to the privacy notice. The assistant asks for your shop name, owner, what you sell and how many deliveries you expect a day." },
+  { title: "Drop your pickup pin", text: "Share your shop's location and add a landmark, building or floor so riders walk straight in. Then send 1 to 3 photos of what you sell." },
+  { title: "Choose a plan", text: "Daily, weekly, monthly, or the No-Expiry Bundle. We recommend one based on your expected deliveries." },
+  { title: "Pay with a PIN prompt", text: "Tap Pay from this phone and enter your MTN or Airtel Mobile Money PIN. Prefer to send it yourself? Pay by hand with the reference we give you." },
+  { title: "Quick review, then start booking", text: "We check new shops before the first plan starts. Once approved, your plan starts and the menu opens. Renewals start straight away." },
 ]
 
 const ROLES = [
@@ -46,13 +46,14 @@ const ROLES = [
     id: "rider",
     label: "Riders",
     icon: BikeIcon,
-    intro: "Jobs come to your WhatsApp while you're on shift.",
+    intro: "Jobs come to your WhatsApp while you're on shift. Want to ride? See the Jobs page.",
     steps: [
-      ["Go on shift", "Tap Go on shift to start receiving job offers. Tap again to stop."],
+      ["Start your shift", "Your first message in your shift starts it. Tap the one-time check-in link so we know you're at work."],
+      ["Take the bike", "Confirm the electric bike is fine, or report a problem before you ride."],
       ["Accept a job", "Offers show pickup, drop-off and package. The first rider to tap Accept gets the job."],
       ["Pick up", "Use the map link to the shop, take a photo of the parcel and tap Picked up."],
-      ["Deliver", "At the customer, take a photo, ask for their 4-digit code and type it in. Your rider receipt arrives instantly."],
-      ["Report a problem", "Customer unreachable, refused or wrong address? Report it in two taps and the office takes over."],
+      ["Deliver", "At the customer, take a photo, ask for their 4-digit code and type it in. Your rider receipt arrives instantly, with the nearest waiting job."],
+      ["Hand the bike back", "Tap Go off shift, send 2 or more photos of the bike and its battery level. Problem on a job? Report it in two taps and the office takes over."],
     ],
   },
 ]
@@ -137,7 +138,7 @@ export function HowItWorksPage() {
       <section className="gutter py-20 sm:py-28">
         <div className="container-site grid gap-14 lg:grid-cols-[0.8fr_1.2fr]">
           <div className="flex flex-col gap-6 lg:sticky lg:top-28 lg:self-start">
-            <SectionHeading eyebrow="For shops" title="From hello to first booking." lede="Most shops are set up the same day. Plans start the moment we confirm your Mobile Money payment." />
+            <SectionHeading eyebrow="For shops" title="From hello to first booking." lede="Most shops are set up the same day. Your plan starts once the payment is in and we have approved your shop." />
             <WhatsAppCta className="w-fit" />
           </div>
           <Timeline />

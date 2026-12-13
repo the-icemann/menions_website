@@ -1,6 +1,6 @@
 import { StarIcon, UsersRoundIcon } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
-import { type Plan, PERIOD_LABEL, perDrop } from "@/content/plans"
+import { expires, type Plan, PERIOD_LABEL, perDrop } from "@/content/plans"
 import { cn, ugx } from "@/lib/utils"
 import { AnimatedNumber } from "./animated-number"
 import { WhatsAppCta } from "./whatsapp-cta"
@@ -32,7 +32,7 @@ export function PlanCard({ plan, featured, className }: { plan: Plan; featured?:
       <div className="flex items-end gap-1.5">
         <span className="text-sm font-semibold opacity-70">UGX</span>
         <AnimatedNumber value={plan.price} className="tabular font-display text-5xl font-extrabold leading-none" />
-        <span className="pb-1 text-sm opacity-70">/ {period.per}</span>
+        <span className="pb-1 text-sm opacity-70">{expires(plan) ? `/ ${period.per}` : "one payment"}</span>
       </div>
       <dl className={cn("grid grid-cols-2 gap-3 rounded-2xl p-4 text-sm", featured ? "bg-white/8" : "bg-muted")}>
         <div className="flex flex-col gap-0.5">
@@ -44,7 +44,9 @@ export function PlanCard({ plan, featured, className }: { plan: Plan; featured?:
           <dd className="tabular font-display text-2xl font-bold">{ugx(perDrop(plan)).replace("UGX ", "")}</dd>
         </div>
       </dl>
-      <p className={cn("text-sm", featured ? "text-white/70" : "text-muted-foreground")}>Runs {period.length}. Unused drops expire when the plan ends.</p>
+      <p className={cn("text-sm", featured ? "text-white/70" : "text-muted-foreground")}>
+        {expires(plan) ? <>Runs {period.length}. Unused drops expire when the plan ends.</> : <>Never expires: use the drops at your own pace, {period.length}.</>}
+      </p>
       <WhatsAppCta
         size="default"
         variant={featured ? "silver" : "outline"}

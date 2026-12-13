@@ -1,7 +1,7 @@
 import { useRef } from "react"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { getRouteApi } from "@tanstack/react-router"
-import { CheckIcon } from "lucide-react"
+import { BellRingIcon, CheckIcon, GiftIcon, RefreshCwIcon } from "lucide-react"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { PageHero } from "@/components/site/page-hero"
 import { PlanCard } from "@/components/site/plan-card"
@@ -56,7 +56,7 @@ export function PricingPage() {
         eyebrow="Pricing"
         title="Simple plans. Every delivery counted."
         highlight={["counted."]}
-        lede={`Buy a bundle of deliveries ("drops") for a day, a week or a month. From ${ugx(Math.min(...data.plans.map(perDrop)))} per delivery, paid by Mobile Money.`}
+        lede={`Buy deliveries ("drops") for a day, a week or a month, or a bundle that never expires. From ${ugx(Math.min(...data.plans.map(perDrop)))} per delivery, paid by MTN or Airtel Mobile Money.`}
       />
 
       <section id="plans" className="gutter scroll-mt-24 py-20 sm:py-24">
@@ -79,7 +79,10 @@ export function PricingPage() {
             ))}
           </div>
           <p className="text-sm text-muted-foreground">
-            Plans start when we confirm your payment and run {PERIOD_LABEL[period].length.replace(" from approval", "")}. Unused drops expire when the plan ends. Prices in Uganda shillings.
+            {period === "none"
+              ? "The bundle starts when your payment is in and never expires: its drops last until you have used them all."
+              : `Plans start when your payment is in and run ${PERIOD_LABEL[period].length.replace(" from approval", "")}. Unused drops expire when the plan ends.`}{" "}
+            A new shop's first plan starts once we have reviewed the shop. Prices in Uganda shillings.
           </p>
         </div>
       </section>
@@ -93,7 +96,7 @@ export function PricingPage() {
       <section className="gutter py-20 sm:py-28">
         <div className="container-site grid gap-12 lg:grid-cols-[1.2fr_0.8fr]">
           <div className="flex flex-col gap-8">
-            <SectionHeading eyebrow="Compare" title="What each delivery really costs." lede="Longer plans bring the price per delivery down by up to a third." />
+            <SectionHeading eyebrow="Compare" title="What each delivery really costs." lede="Longer plans bring the price per delivery down, by up to half with the bundle." />
             <ul data-reveal className="flex flex-col gap-3">
               {sorted.map((p) => {
                 const width = (perDrop(p) / maxPer) * 100
@@ -118,7 +121,24 @@ export function PricingPage() {
                 </li>
               ))}
             </ul>
-            <p className="border-t border-white/10 pt-4 text-sm text-white/60">Weekly Gold and Monthly plans also get priority riders: your preferred riders see your job offers first.</p>
+            <p className="border-t border-white/10 pt-4 text-sm text-white/60">Weekly Gold, every Monthly plan and the No-Expiry Bundle also get priority riders: your preferred riders see your job offers first.</p>
+          </div>
+        </div>
+      </section>
+
+      <section className="gutter bg-muted/50 py-20 sm:py-24">
+        <div className="container-site flex flex-col gap-10">
+          <SectionHeading eyebrow="Renewing" title="Renew early without losing a thing." lede="Your plan, your drops and your reminders, all on WhatsApp." />
+          <div className="grid gap-5 md:grid-cols-3">
+            {RENEWING.map((r) => (
+              <div data-reveal key={r.title} className="flex flex-col gap-3 rounded-3xl border bg-card p-6 sm:p-7">
+                <span className="grid size-11 place-items-center rounded-xl bg-silver text-[oklch(0.2_0.06_268)]">
+                  <r.icon className="size-5" />
+                </span>
+                <h3 className="text-xl font-bold">{r.title}</h3>
+                <p className="text-sm leading-relaxed text-muted-foreground">{r.text}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -127,6 +147,24 @@ export function PricingPage() {
     </div>
   )
 }
+
+const RENEWING = [
+  {
+    icon: RefreshCwIcon,
+    title: "Pay early, start later",
+    text: "Paying again for the same plan before it ends doesn't cut it short: the new plan waits and starts when the current one ends or its drops run out. Switching to a different plan starts it at once, after we warn you that the old plan's unused drops expire.",
+  },
+  {
+    icon: GiftIcon,
+    title: "Thank-you drops on Monthly",
+    text: "Renew a Monthly plan as a Monthly plan (any tier, early or within 3 days of it ending) and we give back part of last month's unused drops: 10 unused gives 4 back, 30 gives 12, up to 25. Use them on the Tuesday, Thursday and Friday of the new month's first week, before your paid drops.",
+  },
+  {
+    icon: BellRingIcon,
+    title: "Reminders before you run out",
+    text: "WhatsApp tells you once per plan when drops are running low or the plan is about to end, with a Renew now button. Paying is a PIN prompt on your phone, and every plan payment gets a receipt with its URA e-receipt number.",
+  },
+]
 
 function ComparisonBar({ width }: { width: number }) {
   const ref = useRef<HTMLSpanElement>(null)

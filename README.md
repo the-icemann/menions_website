@@ -1,6 +1,6 @@
 # Menions website
 
-The public site for Menions: what we do, how it works, plans, terms and contact.
+The public site for Menions: what we do, how it works, plans, rider jobs, terms and contact.
 
 Stack: Vite + React 19 + TypeScript, Tailwind CSS v4, shadcn/ui (new-york, in `src/components/ui`),
 TanStack Router (routes, typed search params) and TanStack Query (plan data), GSAP + ScrollTrigger
@@ -35,7 +35,7 @@ Because routing happens in the browser, the host must send `index.html` for unkn
 | Path | What |
 | --- | --- |
 | `src/router.tsx` | All routes, loaders and search-param validation (`/pricing?period=week`, `/contact?topic=rider`) |
-| `src/routes/` | One file per page |
+| `src/routes/` | One file per page. `jobs.tsx` (rider applications, shifts and bikes) mirrors the backend's rider flow: keep them in step |
 | `src/components/site/` | Header, footer, animated phone demo, scroll-driven route map, plan cards, plan finder |
 | `src/lib/gsap.ts` | GSAP plugin registration. Every animation is wrapped in `gsap.matchMedia` and skipped for visitors who prefer reduced motion |
 | `src/index.css` | Brand tokens (light and dark themes) and Tailwind theme |
