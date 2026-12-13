@@ -132,7 +132,7 @@ export function HomePage() {
   useReveal(page)
 
   const lowest = Math.min(...data.plans.map(perDrop))
-  const preview = ["daily_bronze", "weekly_gold", "monthly"].map((k) => data.plans.find((p) => p.key === k)!)
+  const preview = ["daily_bronze", "weekly_gold", "monthly_gold"].map((k) => data.plans.find((p) => p.key === k)!)
 
   return (
     <div ref={page}>
@@ -194,10 +194,10 @@ export function HomePage() {
       <section className="gutter bg-muted/50 py-20 sm:py-28">
         <div className="container-site flex flex-col gap-12">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading eyebrow="Pricing" title="Pay for deliveries up front. Save as you grow." lede={`Plans from ${ugx(5000)} a day. The more you send, the less each delivery costs.`} />
+            <SectionHeading eyebrow="Pricing" title="Pay for deliveries up front. Save as you grow." lede={`Plans from ${ugx(Math.min(...data.plans.filter((p) => p.period === "day").map((p) => p.price)))} a day, paid with a Mobile Money PIN prompt. The more you send, the less each delivery costs.`} />
             <Button data-reveal asChild variant="outline" size="lg" className="w-fit">
               <Link to="/pricing">
-                All 7 plans <ArrowRightIcon />
+                All {data.plans.length} plans <ArrowRightIcon />
               </Link>
             </Button>
           </div>
@@ -208,6 +208,22 @@ export function HomePage() {
               </div>
             ))}
           </div>
+        </div>
+      </section>
+
+      {/* Jobs teaser */}
+      <section className="gutter pt-20 sm:pt-28">
+        <div data-reveal className="container-site flex flex-col items-start justify-between gap-6 rounded-3xl border bg-card p-7 sm:p-10 md:flex-row md:items-center">
+          <div className="flex max-w-2xl flex-col gap-2">
+            <span className="font-mono text-xs uppercase tracking-[0.18em] text-muted-foreground">Jobs</span>
+            <h2 className="text-2xl font-extrabold sm:text-3xl">Ride with Menions.</h2>
+            <p className="text-muted-foreground">Apply on WhatsApp, share an electric bike on a fixed day or evening roster, and get delivery jobs straight to your phone.</p>
+          </div>
+          <Button asChild size="lg" variant="outline" className="shrink-0">
+            <Link to="/jobs">
+              See rider jobs <ArrowRightIcon />
+            </Link>
+          </Button>
         </div>
       </section>
 

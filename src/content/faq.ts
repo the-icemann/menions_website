@@ -5,7 +5,15 @@ export const faq = [
   },
   {
     q: "How do I pay for a plan?",
-    a: "By Mobile Money. The assistant gives you the amount, the number to pay and a payment reference. Send the money with that reference, tap I've paid, and your plan starts as soon as we confirm it. Every plan payment comes with an EFRIS receipt.",
+    a: "By MTN or Airtel Mobile Money. Pick a plan and tap Pay from this phone (or Another number): a PIN prompt pops up, you enter your PIN, and your plan starts seconds later. If the prompt doesn't work you can still send the money by hand with the payment reference we give you and tap I've paid. Every plan payment gets a receipt carrying its URA e-receipt number.",
+  },
+  {
+    q: "Why does a new shop wait after paying?",
+    a: "We check every new shop before its first plan starts, using the details and the 1 to 3 photos of what you sell that you send when you register. Once we approve the shop, the plan starts from that moment and your menu opens. If we can't take the shop on, your payment is refunded to your Mobile Money. Renewals start at once.",
+  },
+  {
+    q: "Do I need EFRIS, a TIN or VAT registration?",
+    a: "No. Issuing the URA e-receipt is our job as the seller. If your shop is VAT-registered you can add your TIN (menu → Tax details) so it appears on your receipts.",
   },
   {
     q: "Do your riders collect money from my customers?",
@@ -29,6 +37,10 @@ export const faq = [
   },
   {
     q: "When do my drops expire?",
-    a: "When your plan ends. A daily plan lasts 24 hours from the moment it starts, so drops you don't use in the evening are still there the next morning.",
+    a: "When your plan ends. A daily plan lasts 24 hours from the moment it starts, so drops you don't use in the evening are still there the next morning. Drops on the No-Expiry Bundle never expire.",
+  },
+  {
+    q: "What happens if I renew before my plan ends?",
+    a: "Paying for the same plan again doesn't replace the one you have: the new plan waits and starts when the current one ends or its drops run out. Renewing a Monthly plan as a Monthly plan also earns thank-you drops from last month's unused ones, to use in the first week of the new month.",
   },
 ]

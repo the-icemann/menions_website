@@ -1,6 +1,6 @@
 import { queryOptions, useQuery } from "@tanstack/react-query"
 
-export type Period = "day" | "week" | "month"
+export type Period = "day" | "week" | "month" | "none"
 
 export type Plan = {
   key: string
@@ -22,7 +22,11 @@ export const PERIOD_LABEL: Record<Period, { tab: string; length: string; per: st
   day: { tab: "Daily", length: "24 hours from approval", per: "day" },
   week: { tab: "Weekly", length: "7 days from approval", per: "week" },
   month: { tab: "Monthly", length: "1 calendar month from approval", per: "month" },
+  none: { tab: "Bundle", length: "until every drop is used", per: "bundle" },
 }
+
+/** True for plans that run out of time (everything except the No-Expiry Bundle). */
+export const expires = (p: { period: Period }) => p.period !== "none"
 
 // Plans are served as data so they can later come straight from the backend API.
 export const plansQuery = queryOptions({
@@ -46,4 +50,5 @@ export function volumeBand(perDay: number): "1-2" | "3-5" | "6+" {
   return "6+"
 }
 
+/** Length of a plan in days, for the plan finder. The bundle has no end; a month stands in. */
 export const periodDays = (p: Period) => (p === "day" ? 1 : p === "week" ? 7 : 30)

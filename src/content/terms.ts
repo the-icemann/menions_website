@@ -3,7 +3,7 @@
  * README "Assumptions" and app/plans.py, app/orders.py). DRAFT: have a lawyer review it
  * before publishing, especially "Liability" and "Prohibited items".
  */
-export const TERMS_VERSION = "Draft 1 · 23 November 2026"
+export const TERMS_VERSION = "Draft 2 · 13 December 2026"
 
 export type TermsSection = { id: string; title: string; body: string[] }
 
@@ -20,7 +20,8 @@ export const terms: TermsSection[] = [
     id: "accounts",
     title: "2. Merchant accounts",
     body: [
-      "To use Menions a business registers on WhatsApp with its shop name, owner name, what it sells, a pickup location and a landmark. The WhatsApp number used to register is the account.",
+      "To use Menions a business registers on WhatsApp with its shop name, owner name, what it sells, a pickup location, a landmark and 1 to 3 photos of what it sells. The WhatsApp number used to register is the account.",
+      "We review every new shop before its first plan starts. If we approve it, the plan starts from that moment. If we decline it, we tell you why and refund your payment in full to the Mobile Money account it came from.",
       "You must give accurate details and keep your pickup location up to date. We may suspend an account that gives false information, misuses the service or breaks these terms.",
     ],
   },
@@ -29,8 +30,10 @@ export const terms: TermsSection[] = [
     title: "3. Plans and drops",
     body: [
       "Deliveries are paid for in advance through plans. Each plan includes a number of drops, and one drop is one delivery.",
-      "A plan starts when we confirm your payment, not when you send it. Daily plans run for 24 hours from that moment, weekly plans for 7 days, and monthly plans until the same day and time the following month (or the last day of that month if it is shorter).",
-      "Drops not used before a plan ends expire and are not refunded. Buying a new plan while one is running replaces it, and any drops left on the old plan expire.",
+      "A plan starts when your payment has been received (for a new shop, once the shop has also been approved), not when you send it. Daily plans run for 24 hours from that moment, weekly plans for 7 days, and monthly plans until the same day and time the following month (or the last day of that month if it is shorter). The No-Expiry Bundle has no end date: its drops last until they are used.",
+      "Drops not used before a plan ends expire and are not refunded, and they do not carry over to a new plan.",
+      "Paying again for the same plan while it is running does not replace it: the new plan waits and starts when the current one ends or its drops run out. Only one renewal can wait at a time. Choosing a different plan starts it immediately, and any drops left on the old plan expire; we warn you before you pay.",
+      "Thank-you drops: when a Monthly plan is renewed as a Monthly plan (early, or within 3 days of it ending), we add free drops based on the previous month's unused drops. They can be used only on the Tuesday, Thursday and Friday of the new plan's first week, are used before paid drops, and expire after the last of those days. They have no cash value.",
       "Prices are shown in Uganda shillings and include our delivery service only. We may change prices for future purchases; a plan you have already paid for keeps its price and drops.",
     ],
   },
@@ -38,8 +41,9 @@ export const terms: TermsSection[] = [
     id: "payment",
     title: "4. Payment and receipts",
     body: [
-      "Plans are paid by Mobile Money using the payment reference the WhatsApp assistant gives you. Your plan starts once we have confirmed the payment.",
-      "Every plan purchase comes with a receipt that carries the EFRIS fiscal document number issued through the Uganda Revenue Authority. Receipts are sent as a private link on WhatsApp and cannot be edited after they are issued; any correction is made by issuing a new receipt.",
+      "Plans are paid by MTN or Airtel Mobile Money, through our payment provider pawaPay: the WhatsApp assistant sends a PIN prompt to the phone you choose. You can also send the money by hand using the payment reference the assistant gives you; a hand payment counts once our office has confirmed it.",
+      "Every plan purchase comes with a receipt that carries the e-receipt number (fiscal document number) issued through the Uganda Revenue Authority's EFRIS, normally within 24 hours of payment. Receipts are sent as a private link on WhatsApp and cannot be edited after they are issued; any correction is made by issuing a new receipt.",
+      "Refunds are paid back to the Mobile Money account the payment came from. When a plan is refunded it ends, and its receipt is cancelled by a new receipt.",
     ],
   },
   {
@@ -96,8 +100,8 @@ export const terms: TermsSection[] = [
     id: "privacy",
     title: "11. Your information",
     body: [
-      "To run deliveries we keep: names and WhatsApp numbers of merchants, customers and riders; pickup and delivery locations; the messages sent to our WhatsApp number; parcel photos; and records of every order and receipt.",
-      "Messages travel through WhatsApp (Meta) and our WhatsApp service provider. We use this information only to provide and improve the service, keep records required by law, and resolve disputes. We do not sell it.",
+      "To run deliveries we keep: names and WhatsApp numbers of merchants, customers and riders; pickup and delivery locations; the messages sent to our WhatsApp number; shop product photos; parcel photos; and records of every order, payment and receipt. For riders we also keep the details and photos from their application and their shift, check-in and bike records.",
+      "Messages travel through WhatsApp (Meta) and our WhatsApp service provider; Mobile Money payments go through pawaPay. We use this information only to provide and improve the service, keep records required by law, and resolve disputes. We do not sell it.",
       "You can ask us what we hold about you, or ask us to correct it, using the contact details on this site.",
     ],
   },

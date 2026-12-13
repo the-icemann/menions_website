@@ -7,6 +7,7 @@ import { HowItWorksPage } from "@/routes/how-it-works"
 import { PricingPage } from "@/routes/pricing"
 import { TermsPage } from "@/routes/terms"
 import { ContactPage, TOPICS, type Topic } from "@/routes/contact"
+import { JobsPage } from "@/routes/jobs"
 
 export const queryClient = new QueryClient()
 
@@ -24,7 +25,7 @@ const homeRoute = createRoute({
 
 const howRoute = createRoute({ getParentRoute: () => rootRoute, path: "/how-it-works", component: HowItWorksPage })
 
-const PERIODS: Period[] = ["day", "week", "month"]
+const PERIODS: Period[] = ["day", "week", "month", "none"]
 const pricingRoute = createRoute({
   getParentRoute: () => rootRoute,
   path: "/pricing",
@@ -35,6 +36,8 @@ const pricingRoute = createRoute({
   loader: ({ context }) => context.queryClient.ensureQueryData(plansQuery),
   component: PricingPage,
 })
+
+const jobsRoute = createRoute({ getParentRoute: () => rootRoute, path: "/jobs", component: JobsPage })
 
 const termsRoute = createRoute({ getParentRoute: () => rootRoute, path: "/terms", component: TermsPage })
 
@@ -48,7 +51,7 @@ const contactRoute = createRoute({
   component: ContactPage,
 })
 
-const routeTree = rootRoute.addChildren([homeRoute, howRoute, pricingRoute, termsRoute, contactRoute])
+const routeTree = rootRoute.addChildren([homeRoute, howRoute, pricingRoute, jobsRoute, termsRoute, contactRoute])
 
 export const router = createRouter({
   routeTree,
