@@ -28,6 +28,8 @@ export const site = {
   email: "menionshub@gmail.com" as string | null,
   /** Principal place of business, as on the registration form. Also in index.html. */
   address: "Nsambya Central, Makindye Division, Kampala, Uganda",
+  /** The privacy notice, served by the backend (app/templates/privacy.html). */
+  privacyUrl: "https://api.menions.com/privacy",
   /** e.g. "Monday to Saturday, 8:00 to 20:00" */
   hours: null as string | null,
   socials: [] as { label: string; href: string }[],

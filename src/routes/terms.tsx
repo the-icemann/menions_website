@@ -71,7 +71,11 @@ export function TermsPage() {
               </section>
             ))}
             <p className="border-t pt-6 text-sm text-muted-foreground">
-              Questions about these terms? Contact {site.legalName}, {site.address}
+              How we handle personal data is in our{" "}
+              <a href={site.privacyUrl} className="font-semibold text-foreground underline underline-offset-4">
+                privacy notice
+              </a>
+              . Questions about these terms? Contact {site.legalName}, {site.address}
               {site.email ? `, ${site.email}` : ""}
               {site.phone ? `, ${site.phone}` : ""}.
             </p>

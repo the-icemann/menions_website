@@ -20,6 +20,9 @@ export function Footer() {
                 {n.label}
               </Link>
             ))}
+            <a href={site.privacyUrl} className="w-fit text-white/80 transition-colors hover:text-silver">
+              Privacy
+            </a>
           </div>
           <div className="flex flex-col gap-3 text-white/80">
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-silver">Find us</span>
