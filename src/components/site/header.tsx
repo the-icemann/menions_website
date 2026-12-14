@@ -3,6 +3,7 @@ import { Link } from "@tanstack/react-router"
 import { MenuIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Sheet, SheetContent, SheetDescription, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet"
+import { site } from "@/content/site"
 import { gsap, ScrollTrigger, useGSAP } from "@/lib/gsap"
 import { Logo } from "./logo"
 import { ThemeToggle } from "./theme-toggle"
@@ -45,22 +46,22 @@ export function Header() {
     >
       <div className="gutter">
         <div className="container-site flex h-16 items-center justify-between gap-4">
-          <Link to="/" className="rounded-md text-white outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 group-data-[scrolled]/header:text-foreground" aria-label="Menions home">
-            <Logo />
+          <Link to="/" className="rounded-md text-white outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 group-data-[scrolled]/header:text-foreground" aria-label={`${site.legalName} home`}>
+            <Logo name={site.legalName} />
           </Link>
 
-          <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
+          <nav className="hidden items-center gap-1 min-[920px]:flex" aria-label="Main">
             {NAV.map((item) => (
               <Link
                 key={item.to}
                 to={item.to}
                 activeOptions={{ exact: item.to === "/" }}
-                className="relative rounded-full px-3.5 py-2 text-sm font-semibold text-white/80 transition-colors hover:text-white group-data-[scrolled]/header:text-muted-foreground group-data-[scrolled]/header:hover:text-foreground data-[status=active]:text-white group-data-[scrolled]/header:data-[status=active]:text-foreground"
+                className="relative whitespace-nowrap rounded-full px-2.5 py-2 lg:px-3.5 text-sm font-semibold text-white/80 transition-colors hover:text-white group-data-[scrolled]/header:text-muted-foreground group-data-[scrolled]/header:hover:text-foreground data-[status=active]:text-white group-data-[scrolled]/header:data-[status=active]:text-foreground"
               >
                 {({ isActive }) => (
                   <>
                     {item.label}
-                    {isActive && <span className="absolute inset-x-3.5 -bottom-0.5 h-[3px] rounded-full bg-silver group-data-[scrolled]/header:bg-steel" />}
+                    {isActive && <span className="absolute inset-x-2.5 -bottom-0.5 lg:inset-x-3.5 h-[3px] rounded-full bg-silver group-data-[scrolled]/header:bg-steel" />}
                   </>
                 )}
               </Link>
@@ -74,7 +75,7 @@ export function Header() {
             </WhatsAppCta>
             <Sheet open={open} onOpenChange={setOpen}>
               <SheetTrigger asChild>
-                <Button variant="ghost" size="icon" className="text-white md:hidden group-data-[scrolled]/header:text-foreground" aria-label="Open menu">
+                <Button variant="ghost" size="icon" className="text-white min-[920px]:hidden group-data-[scrolled]/header:text-foreground" aria-label="Open menu">
                   <MenuIcon className="size-6" />
                 </Button>
               </SheetTrigger>
@@ -82,7 +83,7 @@ export function Header() {
                 <SheetHeader className="border-b px-6 py-5">
                   <SheetTitle asChild>
                     <span>
-                      <Logo />
+                      <Logo name={site.legalName} />
                     </span>
                   </SheetTitle>
                   <SheetDescription>Boda deliveries for Kampala shops.</SheetDescription>
