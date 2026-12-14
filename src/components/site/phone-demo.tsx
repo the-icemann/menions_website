@@ -68,7 +68,7 @@ function Bubble({ m }: { m: Msg }) {
           <span className="font-mono text-[11px] font-medium">{m.code}</span>
         </div>
         🧾 {m.text}
-        <span className="block truncate text-sky-600 underline dark:text-sky-400">menions.ug/r/{m.code}</span>
+        <span className="block truncate text-sky-600 underline dark:text-sky-400">api.menions.com/r/{m.code}</span>
         {stamp}
       </div>
     )
