@@ -4,6 +4,11 @@
  */
 export const site = {
   name: "Menions",
+  /**
+   * Registered business name, exactly as on the registration certificate. Meta checks that it is
+   * on the website. Also written in index.html: change both together.
+   */
+  legalName: "Menions Hub",
   tagline: "Boda deliveries for Kampala shops, booked on WhatsApp.",
   city: "Kampala, Uganda",
   /**
@@ -16,7 +21,8 @@ export const site = {
   /** Phone number for calls, as it should be displayed, e.g. "+256 7XX XXX XXX". */
   phone: null as string | null,
   email: "menionshub@gmail.com" as string | null,
-  address: "Kampala, Uganda",
+  /** Principal place of business, as on the registration form. Also in index.html. */
+  address: "Nsambya Central, Makindye Division, Kampala, Uganda",
   /** e.g. "Monday to Saturday, 8:00 to 20:00" */
   hours: null as string | null,
   socials: [] as { label: string; href: string }[],

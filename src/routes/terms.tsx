@@ -71,7 +71,7 @@ export function TermsPage() {
               </section>
             ))}
             <p className="border-t pt-6 text-sm text-muted-foreground">
-              Questions about these terms? Contact {site.name}, {site.address}
+              Questions about these terms? Contact {site.legalName}, {site.address}
               {site.email ? `, ${site.email}` : ""}
               {site.phone ? `, ${site.phone}` : ""}.
             </p>

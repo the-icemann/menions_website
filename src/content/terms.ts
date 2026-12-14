@@ -12,7 +12,7 @@ export const terms: TermsSection[] = [
     id: "service",
     title: "1. What Menions does",
     body: [
-      "Menions is a boda delivery service for businesses in Kampala. A merchant books a delivery on WhatsApp, the customer shares where they are, and one of our riders collects the parcel from the merchant and delivers it.",
+      "Menions is a boda delivery service for businesses in Kampala, operated by Menions Hub. A merchant books a delivery on WhatsApp, the customer shares where they are, and one of our riders collects the parcel from the merchant and delivers it.",
       "We only deliver. We do not sell, collect payment for, or hold money for the goods we carry. Payment for goods is agreed directly between the merchant and their customer.",
     ],
   },

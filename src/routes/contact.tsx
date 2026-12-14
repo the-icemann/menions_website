@@ -1,6 +1,6 @@
 import { useMemo, useRef, useState } from "react"
 import { getRouteApi } from "@tanstack/react-router"
-import { BikeIcon, ClockIcon, CopyIcon, MailIcon, MapPinIcon, MessageCircleIcon, PhoneIcon, SendIcon } from "lucide-react"
+import { BikeIcon, Building2Icon, ClockIcon, CopyIcon, MailIcon, MapPinIcon, MessageCircleIcon, PhoneIcon, SendIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -46,6 +46,7 @@ export function ContactPage() {
   }, { scope: form, dependencies: [topic] })
 
   const channels = [
+    { icon: Building2Icon, label: "Registered business name", value: site.legalName, href: null },
     { icon: MessageCircleIcon, label: "Questions (WhatsApp, answered by our team)", value: displayNumber("inquiries"), href: whatsappLink("Hi Menions!", "inquiries") },
     { icon: BikeIcon, label: "Register & book (Menions WhatsApp assistant)", value: displayNumber("service"), href: whatsappLink("Hi Menions, I'd like to register my shop.") },
     { icon: PhoneIcon, label: "Call us", value: site.phone, href: site.phone ? `tel:${site.phone.replace(/\s/g, "")}` : null },

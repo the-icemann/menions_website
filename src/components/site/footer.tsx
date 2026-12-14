@@ -44,7 +44,7 @@ export function Footer() {
           </div>
         </div>
         <div className="container-site mt-12 flex flex-col justify-between gap-3 border-t border-white/10 pt-6 text-sm text-white/50 sm:flex-row">
-          <span>© {new Date().getFullYear()} Menions. Kampala, Uganda.</span>
+          <span>© {new Date().getFullYear()} {site.legalName}. {site.name} is operated by {site.legalName}, {site.address}.</span>
           <span>Bookings, tracking and receipts all happen on WhatsApp.</span>
         </div>
       </div>
