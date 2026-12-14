@@ -41,7 +41,7 @@ export const terms: TermsSection[] = [
     id: "payment",
     title: "4. Payment and receipts",
     body: [
-      "Plans are paid by MTN or Airtel Mobile Money, through our payment provider pawaPay: the WhatsApp assistant sends a PIN prompt to the phone you choose. You can also send the money by hand using the payment reference the assistant gives you; a hand payment counts once our office has confirmed it.",
+      "Plans are paid by MTN or Airtel Mobile Money to the Menions number the WhatsApp assistant gives you, using the payment reference it gives you. A payment counts once our office has confirmed it has arrived. Where we offer it, the assistant can instead send a PIN prompt to your phone through our payment provider pawaPay, and the payment counts as soon as pawaPay confirms it.",
       "Every plan purchase comes with a receipt that carries the e-receipt number (fiscal document number) issued through the Uganda Revenue Authority's EFRIS, normally within 24 hours of payment. Receipts are sent as a private link on WhatsApp and cannot be edited after they are issued; any correction is made by issuing a new receipt.",
       "Refunds are paid back to the Mobile Money account the payment came from. When a plan is refunded it ends, and its receipt is cancelled by a new receipt.",
     ],
@@ -101,7 +101,7 @@ export const terms: TermsSection[] = [
     title: "11. Your information",
     body: [
       "To run deliveries we keep: names and WhatsApp numbers of merchants, customers and riders; pickup and delivery locations; the messages sent to our WhatsApp number; shop product photos; parcel photos; and records of every order, payment and receipt. For riders we also keep the details and photos from their application and their shift, check-in and bike records.",
-      "Messages travel through WhatsApp (Meta) and our WhatsApp service provider; Mobile Money payments go through pawaPay. We use this information only to provide and improve the service, keep records required by law, and resolve disputes. We do not sell it.",
+      "Messages travel through WhatsApp (Meta) and our WhatsApp service provider; PIN-prompt payments go through pawaPay. We use this information only to provide and improve the service, keep records required by law, and resolve disputes. We do not sell it.",
       "You can ask us what we hold about you, or ask us to correct it, using the contact details on this site.",
     ],
   },

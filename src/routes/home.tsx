@@ -194,7 +194,7 @@ export function HomePage() {
       <section className="gutter bg-muted/50 py-20 sm:py-28">
         <div className="container-site flex flex-col gap-12">
           <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <SectionHeading eyebrow="Pricing" title="Pay for deliveries up front. Save as you grow." lede={`Plans from ${ugx(Math.min(...data.plans.filter((p) => p.period === "day").map((p) => p.price)))} a day, paid with a Mobile Money PIN prompt. The more you send, the less each delivery costs.`} />
+            <SectionHeading eyebrow="Pricing" title="Pay for deliveries up front. Save as you grow." lede={`Plans from ${ugx(Math.min(...data.plans.filter((p) => p.period === "day").map((p) => p.price)))} a day, paid by MTN or Airtel Mobile Money. The more you send, the less each delivery costs.`} />
             <Button data-reveal asChild variant="outline" size="lg" className="w-fit">
               <Link to="/pricing">
                 All {data.plans.length} plans <ArrowRightIcon />

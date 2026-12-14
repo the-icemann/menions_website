@@ -80,8 +80,8 @@ export function PricingPage() {
           </div>
           <p className="text-sm text-muted-foreground">
             {period === "none"
-              ? "The bundle starts when your payment is in and never expires: its drops last until you have used them all."
-              : `Plans start when your payment is in and run ${PERIOD_LABEL[period].length.replace(" from approval", "")}. Unused drops expire when the plan ends.`}{" "}
+              ? "The bundle starts when we confirm your payment and never expires: its drops last until you have used them all."
+              : `Plans start when we confirm your payment and run ${PERIOD_LABEL[period].length.replace(" from approval", "")}. Unused drops expire when the plan ends.`}{" "}
             A new shop's first plan starts once we have reviewed the shop. Prices in Uganda shillings.
           </p>
         </div>
@@ -162,7 +162,7 @@ const RENEWING = [
   {
     icon: BellRingIcon,
     title: "Reminders before you run out",
-    text: "WhatsApp tells you once per plan when drops are running low or the plan is about to end, with a Renew now button. Paying is a PIN prompt on your phone, and every plan payment gets a receipt with its URA e-receipt number.",
+    text: "WhatsApp tells you once per plan when drops are running low or the plan is about to end, with a Renew now button. Pay by MTN or Airtel Mobile Money with the reference the assistant gives you; every plan payment gets a receipt with its URA e-receipt number.",
   },
 ]
 

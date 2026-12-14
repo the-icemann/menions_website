@@ -1,3 +1,5 @@
+import { site } from "./site"
+
 export const faq = [
   {
     q: "Do I need to install an app?",
@@ -5,7 +7,7 @@ export const faq = [
   },
   {
     q: "How do I pay for a plan?",
-    a: "By MTN or Airtel Mobile Money. Pick a plan and tap Pay from this phone (or Another number): a PIN prompt pops up, you enter your PIN, and your plan starts seconds later. If the prompt doesn't work you can still send the money by hand with the payment reference we give you and tap I've paid. Every plan payment gets a receipt carrying its URA e-receipt number.",
+    a: `By MTN or Airtel Mobile Money, sent to our Menions number${site.momoPayNumber ? ` ${site.momoPayNumber}` : ""}. Pick a plan on WhatsApp and the assistant gives you the amount and a payment reference. Send the money with that reference, tap I've paid, and keep the confirmation SMS. We check each payment and your plan starts as soon as it's confirmed. Every plan payment gets a receipt carrying its URA e-receipt number.`,
   },
   {
     q: "Why does a new shop wait after paying?",
