@@ -3,7 +3,7 @@
  * README "Assumptions" and app/plans.py, app/orders.py). DRAFT: have a lawyer review it
  * before publishing, especially "Liability" and "Prohibited items".
  */
-export const TERMS_VERSION = "Draft 2 · 13 December 2026"
+export const TERMS_VERSION = "Draft 3 · 14 December 2026"
 
 export type TermsSection = { id: string; title: string; body: string[] }
 
@@ -52,6 +52,7 @@ export const terms: TermsSection[] = [
     body: [
       "Each booking uses one drop from your current plan at the moment you book it. You need an active plan with drops left to book.",
       "A booking is ready for a rider once your customer has shared their delivery location on WhatsApp. If the customer has never messaged us, we give you a link to send them so they can reach us.",
+      "Only tell us that a customer agreed to get WhatsApp messages from Menions if they told you so. If they have not agreed, we do not message them first: you send them our link, and they write to us.",
       "Arrival times we share are estimates based on distance and typical boda speeds. They are not guaranteed and do not account for live traffic or weather.",
     ],
   },
