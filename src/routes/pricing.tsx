@@ -82,7 +82,7 @@ export function PricingPage() {
             {period === "none"
               ? "The bundle starts when we confirm your payment and never expires: its drops last until you have used them all."
               : `Plans start when we confirm your payment and run ${PERIOD_LABEL[period].length.replace(" from approval", "")}. Unused drops expire when the plan ends.`}{" "}
-            A new shop's first plan starts once we have reviewed the shop. Prices in Uganda shillings.
+            A new shop's first plan starts once we have reviewed the shop. Drops cover pickups and deliveries within Kampala only. Prices in Uganda shillings.
           </p>
         </div>
       </section>

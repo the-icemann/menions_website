@@ -3,7 +3,7 @@
  * README "Assumptions" and app/plans.py, app/orders.py). DRAFT: have a lawyer review it
  * before publishing, especially "Liability" and "Prohibited items".
  */
-export const TERMS_VERSION = "Draft 3 · 14 December 2026"
+export const TERMS_VERSION = "Draft 4 · 16 December 2026"
 
 export type TermsSection = { id: string; title: string; body: string[] }
 
@@ -17,8 +17,17 @@ export const terms: TermsSection[] = [
     ],
   },
   {
+    id: "area",
+    title: "2. Where we deliver",
+    body: [
+      "For now Menions delivers within Kampala only. Both the pickup location and the delivery location must be inside Kampala's five divisions: Central, Kawempe, Makindye, Nakawa and Rubaga.",
+      "We do not deliver to or collect from places outside Kampala, including neighbouring areas in Wakiso and Mukono districts. A booking whose pickup or delivery location is outside Kampala may be declined or cancelled before a rider is sent.",
+      "We plan to cover more areas over time. When we do, we will update this section and announce it on our website and WhatsApp.",
+    ],
+  },
+  {
     id: "accounts",
-    title: "2. Merchant accounts",
+    title: "3. Merchant accounts",
     body: [
       "To use Menions a business registers on WhatsApp with its shop name, owner name, what it sells, a pickup location, a landmark and 1 to 3 photos of what it sells. The WhatsApp number used to register is the account.",
       "We review every new shop before its first plan starts. If we approve it, the plan starts from that moment. If we decline it, we tell you why and refund your payment in full to the Mobile Money account it came from.",
@@ -27,7 +36,7 @@ export const terms: TermsSection[] = [
   },
   {
     id: "plans",
-    title: "3. Plans and drops",
+    title: "4. Plans and drops",
     body: [
       "Deliveries are paid for in advance through plans. Each plan includes a number of drops, and one drop is one delivery.",
       "A plan starts when your payment has been received (for a new shop, once the shop has also been approved), not when you send it. Daily plans run for 24 hours from that moment, weekly plans for 7 days, and monthly plans until the same day and time the following month (or the last day of that month if it is shorter). The No-Expiry Bundle has no end date: its drops last until they are used.",
@@ -39,7 +48,7 @@ export const terms: TermsSection[] = [
   },
   {
     id: "payment",
-    title: "4. Payment and receipts",
+    title: "5. Payment and receipts",
     body: [
       "Plans are paid by MTN or Airtel Mobile Money to the Menions number the WhatsApp assistant gives you, using the payment reference it gives you. A payment counts once our office has confirmed it has arrived. Where we offer it, the assistant can instead send a PIN prompt to your phone through our payment provider pawaPay, and the payment counts as soon as pawaPay confirms it.",
       "Every plan purchase comes with a receipt that carries the e-receipt number (fiscal document number) issued through the Uganda Revenue Authority's EFRIS, normally within 24 hours of payment. Receipts are sent as a private link on WhatsApp and cannot be edited after they are issued; any correction is made by issuing a new receipt.",
@@ -48,7 +57,7 @@ export const terms: TermsSection[] = [
   },
   {
     id: "bookings",
-    title: "5. Bookings",
+    title: "6. Bookings",
     body: [
       "Each booking uses one drop from your current plan at the moment you book it. You need an active plan with drops left to book.",
       "A booking is ready for a rider once your customer has shared their delivery location on WhatsApp. If the customer has never messaged us, we give you a link to send them so they can reach us.",
@@ -58,7 +67,7 @@ export const terms: TermsSection[] = [
   },
   {
     id: "delivery",
-    title: "6. Delivery and the delivery code",
+    title: "7. Delivery and the delivery code",
     body: [
       "When a rider picks up a parcel, your customer receives a 4-digit delivery code. They should give it to the rider only once the parcel is in their hands.",
       "A delivery is complete when the rider has photographed the parcel at the customer and entered the correct code. After three wrong codes the order is locked and our office contacts the customer before it can be completed.",
@@ -67,7 +76,7 @@ export const terms: TermsSection[] = [
   },
   {
     id: "cancellations",
-    title: "7. Cancellations",
+    title: "8. Cancellations",
     body: [
       "You can cancel a booking any time before the rider picks up the parcel. The drop goes back to your plan, as long as that same plan is still running.",
       "Once a parcel has been picked up it can no longer be cancelled.",
@@ -75,7 +84,7 @@ export const terms: TermsSection[] = [
   },
   {
     id: "failed",
-    title: "8. Failed deliveries",
+    title: "9. Failed deliveries",
     body: [
       "If a rider cannot deliver (for example the customer cannot be reached, refuses the parcel, or the address is wrong), you receive a failed delivery notice. The drop for that booking stays used.",
       "Our office can reschedule a failed delivery. Rescheduling does not use another drop.",
@@ -83,7 +92,7 @@ export const terms: TermsSection[] = [
   },
   {
     id: "prohibited",
-    title: "9. What we do not carry",
+    title: "10. What we do not carry",
     body: [
       "We do not carry anything illegal, dangerous or hazardous, including weapons, drugs, flammable or explosive materials, live animals, cash or other items of high value that have not been agreed with us in advance.",
       "You are responsible for packing parcels securely and for describing them honestly when you book. Riders may refuse a parcel that appears unsafe or badly packed.",
@@ -91,7 +100,7 @@ export const terms: TermsSection[] = [
   },
   {
     id: "liability",
-    title: "10. Loss, damage and liability",
+    title: "11. Loss, damage and liability",
     body: [
       "We take reasonable care of every parcel from pickup to delivery. If a parcel is lost or damaged while in our care, contact us as soon as possible so we can investigate.",
       "To be completed with legal advice: the limits of our liability for loss, damage or delay, and how claims are made and settled.",
@@ -99,7 +108,7 @@ export const terms: TermsSection[] = [
   },
   {
     id: "privacy",
-    title: "11. Your information",
+    title: "12. Your information",
     body: [
       "To run deliveries we keep: names and WhatsApp numbers of merchants, customers and riders; pickup and delivery locations; the messages sent to our WhatsApp number; shop product photos; parcel photos; and records of every order, payment and receipt. For riders we also keep the details and photos from their application and their shift, check-in and bike records.",
       "Messages travel through WhatsApp (Meta) and our WhatsApp service provider; PIN-prompt payments go through pawaPay. We use this information only to provide and improve the service, keep records required by law, and resolve disputes. We do not sell it.",
@@ -108,7 +117,7 @@ export const terms: TermsSection[] = [
   },
   {
     id: "changes",
-    title: "12. Changes to these terms",
+    title: "13. Changes to these terms",
     body: [
       "We may update these terms. The version and date at the top of this page show when they last changed. Continuing to use Menions after a change means you accept the updated terms.",
     ],

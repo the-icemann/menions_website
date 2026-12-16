@@ -2,6 +2,10 @@ import { site } from "./site"
 
 export const faq = [
   {
+    q: "Where do you deliver?",
+    a: "Within Kampala only, for now: Central, Kawempe, Makindye, Nakawa and Rubaga divisions. Both your shop's pickup point and your customer's location need to be inside Kampala. We don't yet go out to Wakiso, Mukono or beyond, but we plan to add more areas.",
+  },
+  {
     q: "Do I need to install an app?",
     a: "No. Everything happens in WhatsApp: registering your shop, choosing a plan, booking, tracking and receipts. Your customers and our riders use WhatsApp too.",
   },
