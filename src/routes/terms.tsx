@@ -57,7 +57,7 @@ export function TermsPage() {
             <div className="flex gap-3 rounded-2xl border border-steel/40 bg-silver-soft p-5 text-sm leading-relaxed">
               <FileWarningIcon className="mt-0.5 size-5 shrink-0" />
               <p>
-                <strong>Draft for review.</strong> These terms describe how the service works today. They are not final until reviewed by a lawyer; section 10 in particular still needs legal advice.
+                <strong>Draft for review.</strong> These terms describe how the service works today. They are not final until reviewed by a lawyer; section 11 in particular still needs legal advice.
               </p>
             </div>
             {terms.map((t) => (
