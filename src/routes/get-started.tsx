@@ -161,7 +161,7 @@ export function GetStartedPage() {
                 {error}
               </p>
             )}
-            <Button type="submit" variant="silver" size="lg" disabled={busy} className="w-full sm:w-fit">
+            <Button type="submit" variant="gold" size="lg" disabled={busy} className="w-full sm:w-fit">
               {busy ? <LoaderCircleIcon className="animate-spin" /> : <MessageCircleIcon />}
               {busy ? "Sending…" : "Send my details"}
             </Button>
@@ -236,7 +236,7 @@ function Done({ kind, known }: { kind: SignupKind; known: boolean }) {
     >
       <div className="flex flex-wrap gap-3">
         {known && (
-          <Button asChild variant="silver" size="lg">
+          <Button asChild variant="gold" size="lg">
             <a href={chat} target="_blank" rel="noreferrer">
               <MessageCircleIcon /> Open {site.channel.saveAs}
             </a>

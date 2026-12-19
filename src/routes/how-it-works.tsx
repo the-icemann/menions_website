@@ -72,7 +72,7 @@ function Timeline() {
           gsap.fromTo(
             node,
             { scale: 0.6, backgroundColor: "var(--muted)", color: "var(--muted-foreground)" },
-            { scale: 1, backgroundColor: "var(--silver)", color: "oklch(0.2 0.06 268)", duration: 0.4, ease: "back.out(2.5)", scrollTrigger: { trigger: node, start: "top 65%", toggleActions: "play none none reverse" } }
+            { scale: 1, backgroundColor: "var(--gold)", color: "oklch(0.2 0.06 268)", duration: 0.4, ease: "back.out(2.5)", scrollTrigger: { trigger: node, start: "top 65%", toggleActions: "play none none reverse" } }
           )
         })
       })

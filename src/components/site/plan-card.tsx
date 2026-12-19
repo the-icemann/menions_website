@@ -13,11 +13,11 @@ export function PlanCard({ plan, featured, className }: { plan: Plan; featured?:
       className={cn(
         "group relative flex flex-col gap-5 rounded-3xl border bg-card p-6 transition-[transform,box-shadow] duration-300 hover:-translate-y-1 hover:shadow-xl sm:p-7",
         className,
-        featured && "border-transparent bg-ink text-white shadow-xl ring-2 ring-silver dark:bg-ink-2"
+        featured && "border-transparent bg-ink text-white shadow-xl ring-2 ring-gold dark:bg-ink-2"
       )}
     >
       {featured && (
-        <Badge variant="silver" className="absolute -top-3 left-6">
+        <Badge variant="gold" className="absolute -top-3 left-6">
           <StarIcon className="fill-current" /> Best value
         </Badge>
       )}
@@ -49,7 +49,7 @@ export function PlanCard({ plan, featured, className }: { plan: Plan; featured?:
       </p>
       <WhatsAppCta
         size="default"
-        variant={featured ? "silver" : "outline"}
+        variant={featured ? "gold" : "outline"}
         className="mt-auto w-full"
         message={`Hi Menions, I'd like the ${plan.name} plan (${ugx(plan.price)} for ${plan.drops} deliveries).`}
       >

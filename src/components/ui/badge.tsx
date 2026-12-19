@@ -12,6 +12,7 @@ const badgeVariants = cva(
         default: "border-transparent bg-primary text-primary-foreground",
         secondary: "border-transparent bg-secondary text-secondary-foreground",
         silver: "border-transparent bg-silver text-[oklch(0.2_0.06_268)]",
+        gold: "border-transparent gold-metal bg-gold text-[oklch(0.2_0.06_268)]",
         outline: "text-foreground",
       },
     },
