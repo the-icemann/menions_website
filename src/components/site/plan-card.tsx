@@ -22,16 +22,16 @@ export function PlanCard({ plan, featured, className }: { plan: Plan; featured?:
         </Badge>
       )}
       <div className="flex items-start justify-between gap-3">
-        <h3 className="text-2xl font-extrabold">{plan.name}</h3>
+        <h3 className="min-w-0 text-2xl font-extrabold">{plan.name}</h3>
         {plan.priorityRiders && (
           <span title="Your preferred riders get your job offers first" className={cn("flex items-center gap-1 rounded-full px-2 py-1 text-[11px] font-semibold", featured ? "bg-white/10" : "bg-muted text-muted-foreground")}>
             <UsersRoundIcon className="size-3.5" /> Priority riders
           </span>
         )}
       </div>
-      <div className="flex items-end gap-1.5">
+      <div className="flex flex-wrap items-end gap-x-1.5 gap-y-1">
         <span className="text-sm font-semibold opacity-70">UGX</span>
-        <AnimatedNumber value={plan.price} className="tabular font-display text-5xl font-extrabold leading-none" />
+        <AnimatedNumber value={plan.price} className="tabular font-display text-[2.6rem] font-extrabold leading-none min-[400px]:text-5xl" />
         <span className="pb-1 text-sm opacity-70">{expires(plan) ? `/ ${period.per}` : "one payment"}</span>
       </div>
       <dl className={cn("grid grid-cols-2 gap-3 rounded-2xl p-4 text-sm", featured ? "bg-white/8" : "bg-muted")}>
