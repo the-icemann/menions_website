@@ -4,6 +4,7 @@ import { ArrowLeftIcon } from "lucide-react"
 import { Button } from "@/components/ui/button"
 import { Footer } from "@/components/site/footer"
 import { Header } from "@/components/site/header"
+import { Intro } from "@/components/site/intro"
 import { PageHero } from "@/components/site/page-hero"
 import { gsap, MOTION_OK, ScrollTrigger, useGSAP } from "@/lib/gsap"
 
@@ -37,6 +38,7 @@ export function RootLayout() {
         Skip to content
       </a>
       <div ref={wipe} className="pointer-events-none fixed inset-0 z-[60] origin-right scale-x-0 bg-gold" aria-hidden="true" />
+      <Intro />
       <Header />
       <main id="main" ref={main} className="flex-1">
         <Outlet />
