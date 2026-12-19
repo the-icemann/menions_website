@@ -1,9 +1,9 @@
 /**
  * Terms of service. Written from how the Menions system actually behaves (see the backend
- * README "Assumptions" and app/plans.py, app/orders.py). DRAFT: have a lawyer review it
- * before publishing, especially "Liability" and "Prohibited items".
+ * README "Assumptions" and app/plans.py, app/orders.py). Reviewed by a lawyer and approved for
+ * publication in December 2026. When the system changes, update these terms and the version.
  */
-export const TERMS_VERSION = "Draft 5 · 19 December 2026"
+export const TERMS_VERSION = "Version 5 · 19 December 2026"
 
 export type TermsSection = { id: string; title: string; body: string[] }
 
@@ -106,7 +106,6 @@ export const terms: TermsSection[] = [
     title: "11. Loss, damage and liability",
     body: [
       "We take reasonable care of every parcel from pickup to delivery. If a parcel is lost or damaged while in our care, contact us as soon as possible so we can investigate.",
-      "To be completed with legal advice: the limits of our liability for loss, damage or delay, and how claims are made and settled.",
     ],
   },
   {

@@ -26,9 +26,9 @@ Because routing happens in the browser, the host must send `index.html` for unkn
    "Start on WhatsApp" button opens a chat and the contact form sends straight to WhatsApp.
    `momoPayNumber` is where shops send plan payments (MOMO_PAY_NUMBER in the backend); when pawaPay
    PIN prompts go live, update the payment wording in `src/content/faq.ts` and `src/routes/how-it-works.tsx`.
-2. **Terms**: `src/content/terms.ts` is a draft written from how the backend behaves. Have a lawyer
-   review it (section 10, liability, is a placeholder) and remove the draft notice in
-   `src/routes/terms.tsx`.
+2. **Terms**: `src/content/terms.ts`, written from how the backend behaves and approved by a lawyer
+   (December 2026). When the system changes, update the terms, bump `TERMS_VERSION` and have the
+   changes reviewed again.
 3. **Prices**: `public/data/plans.json` mirrors `app/plans.py` in the backend. Change both together,
    or later point `plansQuery` in `src/content/plans.ts` at a backend endpoint.
 

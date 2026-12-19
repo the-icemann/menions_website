@@ -1,13 +1,13 @@
 import { useRef } from "react"
 import { useSuspenseQuery } from "@tanstack/react-query"
 import { getRouteApi } from "@tanstack/react-router"
-import { BellRingIcon, CheckIcon, GiftIcon, RefreshCwIcon, SparklesIcon } from "lucide-react"
+import { BellRingIcon, CheckIcon, GiftIcon, RefreshCwIcon } from "lucide-react"
 import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { PageHero } from "@/components/site/page-hero"
 import { PlanCard } from "@/components/site/plan-card"
 import { PlanFinder } from "@/components/site/plan-finder"
 import { SectionHeading } from "@/components/site/section-heading"
-import { WhatsAppCta } from "@/components/site/whatsapp-cta"
+import { TrialOffer } from "@/components/site/trial-offer"
 import { type Period, PERIOD_LABEL, perDrop, plansQuery } from "@/content/plans"
 import { useReveal } from "@/hooks/use-reveal"
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
@@ -79,22 +79,7 @@ export function PricingPage() {
               <PlanCard key={p.key} plan={p} featured={visible.length > 1 && p.key === best} />
             ))}
           </div>
-          <div data-reveal className="flex flex-col items-start justify-between gap-5 rounded-3xl border border-gold/40 bg-gold-soft p-6 sm:flex-row sm:items-center sm:p-7">
-            <div className="flex items-start gap-4">
-              <span className="grid size-11 shrink-0 place-items-center rounded-xl gold-metal bg-gold text-[oklch(0.2_0.06_268)]">
-                <SparklesIcon className="size-5" />
-              </span>
-              <div className="flex flex-col gap-1">
-                <h3 className="text-xl font-bold">New shop? Try 5 deliveries free.</h3>
-                <p className="text-sm leading-relaxed text-muted-foreground">
-                  Use them within 5 days of approval. Nothing to pay, once per shop. Tap Try free when the assistant shows you the plans.
-                </p>
-              </div>
-            </div>
-            <WhatsAppCta size="default" className="shrink-0" message="Hi Menions, I'd like to try the free trial for my shop.">
-              Start the free trial
-            </WhatsAppCta>
-          </div>
+          <TrialOffer />
           <p className="text-sm text-muted-foreground">
             {period === "none"
               ? "The bundle starts when we confirm your payment and never expires: its drops last until you have used them all."
