@@ -14,7 +14,7 @@ export default async function handler(req, res) {
     res.setHeader("Allow", "POST")
     return res.status(405).json({ status: "error", error: "method" })
   }
-  const secret = process.env.SIGNUP_SECRET
+  const secret = (process.env.SIGNUP_SECRET || "").trim()
   if (!secret) return res.status(503).json({ status: "error", error: "not_configured" })
 
   let body = req.body
