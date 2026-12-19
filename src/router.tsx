@@ -8,6 +8,7 @@ import { PricingPage } from "@/routes/pricing"
 import { TermsPage } from "@/routes/terms"
 import { ContactPage, TOPICS, type Topic } from "@/routes/contact"
 import { JobsPage } from "@/routes/jobs"
+import { GetStartedPage, type SignupKind } from "@/routes/get-started"
 
 export const queryClient = new QueryClient()
 
@@ -51,7 +52,15 @@ const contactRoute = createRoute({
   component: ContactPage,
 })
 
-const routeTree = rootRoute.addChildren([homeRoute, howRoute, pricingRoute, jobsRoute, termsRoute, contactRoute])
+const getStartedRoute = createRoute({
+  getParentRoute: () => rootRoute,
+  path: "/get-started",
+  validateSearch: (search: Record<string, unknown>): { as?: SignupKind } =>
+    search.as === "shop" || search.as === "rider" ? { as: search.as } : {},
+  component: GetStartedPage,
+})
+
+const routeTree = rootRoute.addChildren([homeRoute, howRoute, pricingRoute, jobsRoute, termsRoute, contactRoute, getStartedRoute])
 
 export const router = createRouter({
   routeTree,

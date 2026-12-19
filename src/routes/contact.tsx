@@ -48,7 +48,9 @@ export function ContactPage() {
   const channels = [
     { icon: Building2Icon, label: "Registered business name", value: site.legalName, href: null },
     { icon: MessageCircleIcon, label: "Questions (WhatsApp, answered by our team)", value: displayNumber("inquiries"), href: whatsappLink("Hi Menions!", "inquiries") },
-    { icon: BikeIcon, label: "Register & book (Menions WhatsApp assistant)", value: displayNumber("service"), href: whatsappLink("Hi Menions, I'd like to register my shop.") },
+    site.channel.active
+      ? { icon: BikeIcon, label: `Register & book: our WhatsApp channel for now (save it as “${site.channel.saveAs}”). Sign up first to be activated`, value: displayNumber("service"), href: "/get-started" }
+      : { icon: BikeIcon, label: "Register & book (Menions WhatsApp assistant)", value: displayNumber("service"), href: whatsappLink("Hi Menions, I'd like to register my shop.") },
     { icon: PhoneIcon, label: "Call us", value: site.phone, href: site.phone ? `tel:${site.phone.replace(/\s/g, "")}` : null },
     { icon: MailIcon, label: "Email", value: site.email, href: site.email ? `mailto:${site.email}` : null },
     { icon: MapPinIcon, label: "Based in", value: site.address, href: null },

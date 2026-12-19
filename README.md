@@ -41,3 +41,18 @@ Because routing happens in the browser, the host must send `index.html` for unkn
 | `src/components/site/` | Header, footer, animated phone demo, scroll-driven route map, plan cards, plan finder |
 | `src/lib/gsap.ts` | GSAP plugin registration. Every animation is wrapped in `gsap.matchMedia` and skipped for visitors who prefer reduced motion |
 | `src/index.css` | Brand tokens (light and dark themes) and Tailwind theme |
+
+## Sign-ups while on the sandbox channel
+
+`site.channel` in `src/content/site.ts`: while `active` is true, every "Start on WhatsApp" button opens
+`/get-started`, a banner shows the channel number (+56 9 2040 3095, saved as "Menions services"), and
+the form posts to `api/signup.js`, a Vercel serverless function that forwards it to the backend's
+`/signups` with the shared secret. Set in Vercel → Settings → Environment Variables:
+
+| Variable | Value |
+| --- | --- |
+| `SIGNUP_SECRET` | the same long random string as `SIGNUP_SECRET` in Railway |
+| `MENIONS_API_URL` | optional; default `https://api.menions.com` |
+
+When Meta verifies our number, set `channel.active` to false: the buttons open chats with
+`whatsappNumber` again (and set `WHATSAPP_SANDBOX=false` in Railway).

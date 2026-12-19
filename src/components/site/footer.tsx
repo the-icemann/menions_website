@@ -34,8 +34,9 @@ export function Footer() {
               </a>
             )}
             {displayNumber("service") && (
-              <a href={whatsappLink("Hi Menions!")!} target="_blank" rel="noreferrer" className="tabular w-fit transition-colors hover:text-silver">
+              <a href={site.channel.active ? "/get-started" : whatsappLink("Hi Menions!")!} target={site.channel.active ? undefined : "_blank"} rel="noreferrer" className="tabular w-fit transition-colors hover:text-silver">
                 Bookings: {displayNumber("service")}
+                {site.channel.active && <span className="block text-xs text-white/60">Save as “{site.channel.saveAs}” · sign up to be activated</span>}
               </a>
             )}
             {site.phone && <span className="tabular">{site.phone}</span>}
