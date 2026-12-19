@@ -110,7 +110,7 @@ function Hero({ lowest }: { lowest: number }) {
               <SplitWords text="Your shop's delivery rider, one WhatsApp message away." highlight={["one", "WhatsApp", "message"]} />
             </h1>
             <p data-lede className="max-w-xl text-lg leading-relaxed text-white/75">
-              Book a boda in a chat. Your customer shares their location with one tap, a rider collects from your door, and you get a receipt the moment it's delivered. We deliver within Kampala only, for now.
+              Book a boda in a chat. Your customer shares their location with one tap, a rider collects from your door, and you get a receipt the moment it's delivered. We deliver within Kampala and along Entebbe Road to Kajjansi, for now.
             </p>
             <div data-cta className="flex flex-wrap gap-3">
               <WhatsAppCta />

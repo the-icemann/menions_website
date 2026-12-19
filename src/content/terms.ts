@@ -3,7 +3,7 @@
  * README "Assumptions" and app/plans.py, app/orders.py). DRAFT: have a lawyer review it
  * before publishing, especially "Liability" and "Prohibited items".
  */
-export const TERMS_VERSION = "Draft 4 · 16 December 2026"
+export const TERMS_VERSION = "Draft 5 · 19 December 2026"
 
 export type TermsSection = { id: string; title: string; body: string[] }
 
@@ -20,8 +20,8 @@ export const terms: TermsSection[] = [
     id: "area",
     title: "2. Where we deliver",
     body: [
-      "For now Menions delivers within Kampala only. Both the pickup location and the delivery location must be inside Kampala's five divisions: Central, Kawempe, Makindye, Nakawa and Rubaga.",
-      "We do not deliver to or collect from places outside Kampala, including neighbouring areas in Wakiso and Mukono districts. A booking whose pickup or delivery location is outside Kampala may be declined or cancelled before a rider is sent.",
+      "For now Menions delivers within Kampala's five divisions (Central, Kawempe, Makindye, Nakawa and Rubaga) and along Entebbe Road as far as Kajjansi, and not beyond it. Both the pickup location and the delivery location must be inside that area.",
+      "A location just outside the area is checked by our office, which decides whether we can go and tells you before a rider is sent. Other locations outside the area, including the rest of Wakiso and Mukono districts, are declined.",
       "We plan to cover more areas over time. When we do, we will update this section and announce it on our website and WhatsApp.",
     ],
   },
@@ -30,7 +30,7 @@ export const terms: TermsSection[] = [
     title: "3. Merchant accounts",
     body: [
       "To use Menions a business registers on WhatsApp with its shop name, owner name, what it sells, a pickup location, a landmark and 1 to 3 photos of what it sells. The WhatsApp number used to register is the account.",
-      "We review every new shop before its first plan starts. If we approve it, the plan starts from that moment. If we decline it, we tell you why and refund your payment in full to the Mobile Money account it came from.",
+      "We review every new shop before its first plan or free trial starts. If we approve it, the plan or trial starts from that moment. If we decline a shop that has paid, we tell you why and refund your payment in full to the Mobile Money account it came from. A shop on the free trial has paid nothing, so there is nothing to refund.",
       "You must give accurate details and keep your pickup location up to date. We may suspend an account that gives false information, misuses the service or breaks these terms.",
     ],
   },
@@ -39,6 +39,7 @@ export const terms: TermsSection[] = [
     title: "4. Plans and drops",
     body: [
       "Deliveries are paid for in advance through plans. Each plan includes a number of drops, and one drop is one delivery.",
+      "Free trial: a new shop that has not bought a plan may instead take a free trial of 5 drops, once per shop. It starts when we approve the shop and ends 5 days later or when the drops are used, whichever comes first. Unused trial drops expire and have no cash value. Buying a plan during the trial starts that plan at once and ends the trial. We may change or withdraw the free trial for shops that have not yet taken it.",
       "A plan starts when your payment has been received (for a new shop, once the shop has also been approved), not when you send it. Daily plans run for 24 hours from that moment, weekly plans for 7 days, and monthly plans until the same day and time the following month (or the last day of that month if it is shorter). The No-Expiry Bundle has no end date: its drops last until they are used.",
       "Drops not used before a plan ends expire and are not refunded, and they do not carry over to a new plan.",
       "Paying again for the same plan while it is running does not replace it: the new plan waits and starts when the current one ends or its drops run out. Only one renewal can wait at a time. Choosing a different plan starts it immediately, and any drops left on the old plan expire; we warn you before you pay.",
@@ -86,8 +87,10 @@ export const terms: TermsSection[] = [
     id: "failed",
     title: "9. Failed deliveries",
     body: [
-      "If a rider cannot deliver (for example the customer cannot be reached, refuses the parcel, or the address is wrong), you receive a failed delivery notice. The drop for that booking stays used.",
-      "Our office can reschedule a failed delivery. Rescheduling does not use another drop.",
+      "If a rider cannot deliver (for example the customer cannot be reached, refuses the parcel, or the address is wrong), you receive a failed delivery notice. A rider can only mark a delivery as failed after confirming, with a location check-in, that they reached the delivery location, unless our office records the failure itself.",
+      "The rider brings the parcel back to our office and we tell you when it is there. You can then collect it from our office, ask us to bring it back to you, or ask us to deliver it again.",
+      "Our office reviews every failed delivery. If we approve it, the drop goes back to the plan it came from, as long as that plan is still running; a drop from a plan that has ended cannot be given back. If we do not approve it, the drop stays used and we tell you why.",
+      "Delivering the parcel again uses a drop only if the drop for the failed attempt was given back; otherwise it is free. You need a drop left on a running plan for a delivery that uses one.",
     ],
   },
   {
@@ -110,7 +113,7 @@ export const terms: TermsSection[] = [
     id: "privacy",
     title: "12. Your information",
     body: [
-      "To run deliveries we keep: names and WhatsApp numbers of merchants, customers and riders; pickup and delivery locations; the messages sent to our WhatsApp number; shop product photos; parcel photos; and records of every order, payment and receipt. For riders we also keep the details and photos from their application and their shift, check-in and bike records.",
+      "To run deliveries we keep: names and WhatsApp numbers of merchants, customers and riders; pickup and delivery locations; the messages sent to our WhatsApp number; shop product photos; parcel photos; and records of every order, payment and receipt. For riders we also keep the details and photos from their application and their shift, check-in and bike records, including the location their phone reports when they check in at a delivery location or bring a parcel back to our office.",
       "Messages travel through WhatsApp (Meta) and our WhatsApp service provider; PIN-prompt payments go through pawaPay. We use this information only to provide and improve the service, keep records required by law, and resolve disputes. We do not sell it.",
       "You can ask us what we hold about you, or ask us to correct it, using the contact details on this site.",
     ],
