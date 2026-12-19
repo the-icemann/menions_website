@@ -1,5 +1,16 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "redirects": [{ "source": "/privacy", "destination": "https://api.menions.com/privacy", "permanent": false }],
-  "rewrites": [{ "source": "/((?!assets/|data/|brand/).*)", "destination": "/index.html" }]
+  "redirects": [
+    {
+      "source": "/privacy",
+      "destination": "https://api.menions.com/privacy",
+      "permanent": false
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/((?!api/|assets/|data/|brand/).*)",
+      "destination": "/index.html"
+    }
+  ]
 }

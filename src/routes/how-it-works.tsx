@@ -10,7 +10,9 @@ import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
 import { ClosingCta } from "./home"
 
 const ONBOARDING = [
-  { title: "Say hi on WhatsApp", text: "Message our number and agree to the privacy notice. The assistant asks for your shop name, owner, what you sell and how many deliveries you expect a day." },
+  site.channel.active
+    ? { title: "Sign up, then say hi", text: `Fill in Get started and we'll WhatsApp you a one-tap activation link. Save ${site.channel.display} as “${site.channel.saveAs}”, our channel while Meta verifies our own number, then send hi. The assistant asks for your shop name, owner, what you sell and how many deliveries you expect a day.` }
+    : { title: "Say hi on WhatsApp", text: "Message our number and agree to the privacy notice. The assistant asks for your shop name, owner, what you sell and how many deliveries you expect a day." },
   { title: "Drop your pickup pin", text: "Share your shop's location and add a landmark, building or floor so riders walk straight in. Then send 1 to 3 photos of what you sell." },
   { title: "Choose a plan", text: "Daily, weekly, monthly, or the No-Expiry Bundle. We recommend one based on your expected deliveries." },
   { title: "Pay by Mobile Money", text: `Send the amount by MTN or Airtel Mobile Money to ${site.momoPayNumber ?? "our Menions number"} with the payment reference we give you, then tap I've paid.` },
@@ -25,7 +27,7 @@ const ROLES = [
     intro: "Everything from your WhatsApp menu.",
     steps: [
       ["Book a delivery", "Choose a recent customer, share a contact card, or type a name and number. Describe the package and add any notes."],
-      ["Send the customer link", "If your customer hasn't chatted with us before, forward the link we give you. One tap opens a chat with us."],
+      ["Send the link, or share the location yourself", "Forward the link we give you and your customer shares their location in one tap. Or ask where they are and tap Share their location: you get the delivery code to pass on."],
       ["Watch it move", "You're told when the customer shares their location, which rider is coming, and when the parcel is picked up."],
       ["Get your receipt", "The moment the code is entered you get a delivery receipt. Check My orders or My plan any time."],
       ["Cancel if plans change", "Cancel any time before pickup and the drop goes back to your plan."],

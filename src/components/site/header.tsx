@@ -44,6 +44,14 @@ export function Header() {
       ref={ref}
       className="group/header fixed inset-x-0 top-0 z-40 pt-[env(safe-area-inset-top,0px)] transition-colors duration-300 data-[scrolled]:bg-background/85 data-[scrolled]:shadow-[0_1px_0_var(--border)] data-[scrolled]:backdrop-blur-md"
     >
+      {site.channel.active && (
+        <Link
+          to="/get-started"
+          className="block bg-silver px-4 py-1.5 text-center text-xs font-semibold text-[oklch(0.2_0.06_268)] outline-none hover:underline focus-visible:underline sm:text-sm"
+        >
+          Our WhatsApp for now: <span className="tabular">{site.channel.display}</span>. Save it as “{site.channel.saveAs}” and sign up to be activated →
+        </Link>
+      )}
       <div className="gutter">
         <div className="container-site flex h-16 items-center justify-between gap-4">
           <Link to="/" className="rounded-md text-white outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 group-data-[scrolled]/header:text-foreground" aria-label={`${site.legalName} home`}>

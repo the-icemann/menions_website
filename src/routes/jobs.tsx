@@ -119,7 +119,7 @@ function Steps() {
 
 function ApplyCta({ className }: { className?: string }) {
   return (
-    <WhatsAppCta message={APPLY_MESSAGE} className={className}>
+    <WhatsAppCta message={APPLY_MESSAGE} as="rider" className={className}>
       Apply on WhatsApp
     </WhatsAppCta>
   )

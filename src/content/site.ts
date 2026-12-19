@@ -17,6 +17,18 @@ export const site = {
    */
   whatsappNumber: "256772130581" as string | null,
   /**
+   * While Meta verifies our own number, the assistant answers on Kapso's sandbox channel, which
+   * only reaches numbers we activate by hand. Every "Start on WhatsApp" button then opens the
+   * Get started form instead of a chat. Set active to false once we move to whatsappNumber
+   * (and WHATSAPP_SANDBOX=false in the backend).
+   */
+  channel: {
+    active: true,
+    number: "56920403095",
+    display: "+56 9 2040 3095",
+    saveAs: "Menions services",
+  },
+  /**
    * Where shops send plan payments by Mobile Money (MTN or Airtel), as it should be displayed.
    * Same number as MOMO_PAY_NUMBER in the backend. null hides it.
    */
@@ -37,7 +49,8 @@ export const site = {
 
 type Line = "service" | "inquiries"
 
-const numberFor = (line: Line) => (line === "service" ? site.whatsappNumber : site.inquiriesWhatsapp)
+const numberFor = (line: Line) =>
+  line === "service" ? (site.channel.active ? site.channel.number : site.whatsappNumber) : site.inquiriesWhatsapp
 
 /** A click-to-chat link with a message ready to send, or null if that number isn't set. */
 export function whatsappLink(text: string, line: Line = "service"): string | null {
@@ -50,5 +63,6 @@ export function whatsappLink(text: string, line: Line = "service"): string | nul
 export function displayNumber(line: Line): string | null {
   const d = numberFor(line)?.replace(/\D/g, "")
   if (!d) return null
+  if (line === "service" && site.channel.active) return site.channel.display
   return d.length === 12 ? `+${d.slice(0, 3)} ${d.slice(3, 6)} ${d.slice(6, 9)} ${d.slice(9)}` : `+${d}`
 }

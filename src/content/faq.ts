@@ -3,7 +3,11 @@ import { site } from "./site"
 export const faq = [
   {
     q: "Where do you deliver?",
-    a: "Within Kampala only, for now: Central, Kawempe, Makindye, Nakawa and Rubaga divisions. Both your shop's pickup point and your customer's location need to be inside Kampala. We don't yet go out to Wakiso, Mukono or beyond, but we plan to add more areas.",
+    a: "Within Kampala's five divisions (Central, Kawempe, Makindye, Nakawa and Rubaga) and along Entebbe Road as far as Kajjansi. Both your shop's pickup point and your customer's location need to be in that area. A location just outside it is checked by our office, which tells you if we can go. We plan to add more areas.",
+  },
+  {
+    q: "Why is your WhatsApp number +56 9 2040 3095?",
+    a: `While Meta verifies our own Ugandan number, the Menions assistant answers on a channel run by our WhatsApp provider, Kapso: ${site.channel.display}. Save it as “${site.channel.saveAs}”. It only answers numbers we've activated, so sign up on our Get started page first and we'll WhatsApp you a one-tap activation link. When we move to our own number we'll tell you, and your shop, plan and drops come with you.`,
   },
   {
     q: "Do I need to install an app?",
@@ -27,7 +31,7 @@ export const faq = [
   },
   {
     q: "What if my customer has never chatted with Menions?",
-    a: "After you book, we send you a link to forward to your customer. When they tap it, WhatsApp opens a chat with us, and they can share their location in one tap.",
+    a: "After you book, we send you a link to forward to your customer. When they tap it, WhatsApp opens a chat with us, and they can share their location in one tap. Or share it for them: ask where they are, tap Share their location, and send that place (a forwarded location or a Google Maps link works too). We then give you the 4-digit delivery code to pass on.",
   },
   {
     q: "How do I know the parcel really arrived?",
