@@ -44,13 +44,13 @@ const STEPS = [
   { title: "Send your details and photos", text: "Name, permit, NIN, plate (or no own bike), where you live, your guarantor, then the four photos. Check the summary and tap Submit." },
   { title: "The office checks your application", text: "We look at every detail and may call your guarantor. You may be asked to bring the originals. You get the answer on WhatsApp." },
   { title: "Get your bike and your shift", text: "Approved riders are put on the roster: each electric bike is shared by two riders, one in group A and one in group B." },
-  { title: "Start riding", text: "Your first message in your shift starts it. Jobs come straight to your WhatsApp." },
+  { title: "Start riding", text: "An hour before each shift the assistant asks if you're coming. Tap I'm at the office to start, and jobs come straight to your WhatsApp." },
 ]
 
 const SHIFT = [
   { icon: CalendarClockIcon, title: "Two shifts a day", text: "The working day runs 07:00 to 21:00 (Kampala time), split at 14:00 into a day shift and an evening shift." },
   { icon: RepeatIcon, title: "Swap every 14 days", text: "Group A and group B swap day and evening shifts every two weeks, so nobody is stuck on evenings." },
-  { icon: ZapIcon, title: "Start on time", text: "You can start from 30 minutes before your shift. After 07:00 / 14:00 you're marked late, and after 08:30 / 15:30 the bike can only be released by the office." },
+  { icon: ZapIcon, title: "Start on time", text: "You can start from an hour before your shift. After 07:00 / 14:00 you're marked late, and after 08:30 / 15:30 the bike can only be released by the office." },
   { icon: MapPinCheckIcon, title: "Check in with one tap", text: "Each shift start sends you a one-time link that reads your phone's location once, so the office knows you're at work." },
   { icon: BatteryChargingIcon, title: "Hand the bike back", text: "Tap Go off shift, send 2 or more photos of the bike and its battery level. It's due 15 minutes after your shift ends, so the next rider can start." },
   { icon: UserCheckIcon, title: "Extra shifts", text: "Riders not on the roster can work extra shifts on their own bike during working hours." },
@@ -58,10 +58,11 @@ const SHIFT = [
 
 const ON_SHIFT = [
   ["Accept a job", "Offers show the pickup, the drop-off and the package. The first rider to tap Accept gets it."],
-  ["Pick up", "Follow the map link to the shop, take a photo of the parcel and tap Picked up."],
-  ["Deliver", "At the customer, take a photo and type in their 4-digit code. Your rider receipt arrives instantly."],
+  ["Pick up", "Follow the map link to the shop, take 2 to 5 photos of the parcel and tap Picked up."],
+  ["Arrive", "At the customer, tap I've arrived and open the check-in link, so the office knows you got there."],
+  ["Deliver", "Take a photo and type in the customer's 4-digit code. Your rider receipt arrives instantly."],
   ["Next job", "You're offered the waiting job nearest to where you just delivered, until the last 30 minutes of your shift."],
-  ["Report a problem", "Customer unreachable, refused, or wrong address? Report it in two taps and the office takes over."],
+  ["Report a problem", "Customer unreachable, refused, or wrong address? Once you've checked in there, tap Couldn't deliver and say why. Bring the parcel back to the office and tap Parcel at office."],
   ["No cash", "You never collect money for goods. Payment stays between the shop and its customer."],
 ]
 
@@ -76,7 +77,7 @@ const QUESTIONS = [
   },
   {
     q: "What happens to my details?",
-    a: "We use them to check who you are and to call your guarantor. If one of our bikes isn't returned, we give them to Spiro (the bike provider) and the police. On shift we keep your shift times, jobs, bike photos, and your location only at the moment you open a check-in link, never in the background. Ask us any time what we hold about you.",
+    a: "We use them to check who you are and to call your guarantor. If one of our bikes isn't returned, we give them to Spiro (the bike provider) and the police. On shift we keep your shift times, jobs, bike and parcel photos, and your location only at the moment you open a check-in link (at the start of a shift, now and then between jobs, when you arrive at a customer and when you bring a parcel back), never in the background. Ask us any time what we hold about you.",
   },
   {
     q: "What if the bike has a problem when I take it?",
@@ -84,7 +85,7 @@ const QUESTIONS = [
   },
   {
     q: "What if I can't work my shift?",
-    a: "Tell the office as early as you can, so another rider can cover. If a message to us starts your shift by mistake, tap Not working and the office is told.",
+    a: "Tap I can't come on the message before your shift, as early as you can, so another rider can cover. If you started a shift by mistake, tap Not working and the office is told.",
   },
 ]
 

@@ -14,9 +14,9 @@ const ONBOARDING = [
     ? { title: "Sign up, then say hi", text: `Fill in Get started and we'll WhatsApp you a one-tap activation link. Save ${site.channel.display} as “${site.channel.saveAs}”, our channel while Meta verifies our own number, then send hi. The assistant asks for your shop name, owner, what you sell and how many deliveries you expect a day.` }
     : { title: "Say hi on WhatsApp", text: "Message our number and agree to the privacy notice. The assistant asks for your shop name, owner, what you sell and how many deliveries you expect a day." },
   { title: "Drop your pickup pin", text: "Share your shop's location and add a landmark, building or floor so riders walk straight in. Then send 1 to 3 photos of what you sell." },
-  { title: "Choose a plan", text: "Daily, weekly, monthly, or the No-Expiry Bundle. We recommend one based on your expected deliveries." },
-  { title: "Pay by Mobile Money", text: `Send the amount by MTN or Airtel Mobile Money to ${site.momoPayNumber ?? "our Menions number"} with the payment reference we give you, then tap I've paid.` },
-  { title: "Quick review, then start booking", text: "We check new shops before the first plan starts. Once approved, your plan starts and the menu opens. Renewals start straight away." },
+  { title: "Choose a plan, or try it free", text: "Daily, weekly, monthly, or the No-Expiry Bundle: we recommend one based on your expected deliveries. New shops can tap Try free instead, for 5 free deliveries within 5 days." },
+  { title: "Pay by Mobile Money", text: `Send the amount by MTN or Airtel Mobile Money to ${site.momoPayNumber ?? "our Menions number"} with the payment reference we give you, then tap I've paid. Nothing to pay on the free trial.` },
+  { title: "Quick review, then start booking", text: "We check new shops before the first plan or trial starts. Once approved, it starts and the menu opens. Renewals start straight away." },
 ]
 
 const ROLES = [
@@ -31,6 +31,7 @@ const ROLES = [
       ["Watch it move", "You're told when the customer shares their location, which rider is coming, and when the parcel is picked up."],
       ["Get your receipt", "The moment the code is entered you get a delivery receipt. Check My orders or My plan any time."],
       ["Cancel if plans change", "Cancel any time before pickup and the drop goes back to your plan."],
+      ["If a delivery fails", "You're told at once. The parcel comes back to our office and you choose: collect it, have it brought back, or send it out again. We review every failure and give the drop back when we approve it."],
     ],
   },
   {
@@ -51,11 +52,12 @@ const ROLES = [
     icon: BikeIcon,
     intro: "Jobs come to your WhatsApp while you're on shift. Want to ride? See the Jobs page.",
     steps: [
-      ["Start your shift", "Your first message in your shift starts it. Tap the one-time check-in link so we know you're at work."],
+      ["Start your shift", "An hour before your shift, the assistant asks if you're coming. Tap I'm at the office to start, then open the one-time check-in link so we know you're at work."],
       ["Take the bike", "Confirm the electric bike is fine, or report a problem before you ride."],
       ["Accept a job", "Offers show pickup, drop-off and package. The first rider to tap Accept gets the job."],
-      ["Pick up", "Use the map link to the shop, take a photo of the parcel and tap Picked up."],
-      ["Deliver", "At the customer, take a photo, ask for their 4-digit code and type it in. Your rider receipt arrives instantly, with the nearest waiting job."],
+      ["Pick up", "Use the map link to the shop, take 2 to 5 photos of the parcel and tap Picked up."],
+      ["Arrive", "At the customer's location, tap I've arrived and open the check-in link. It confirms you got there, and you can't mark a delivery as failed without it."],
+      ["Deliver", "Take a photo, ask for their 4-digit code and type it in. Your rider receipt arrives instantly, with the nearest waiting job. Couldn't deliver? Say why, bring the parcel to the office and tap Parcel at office."],
       ["Hand the bike back", "Tap Go off shift, send 2 or more photos of the bike and its battery level. Problem on a job? Report it in two taps and the office takes over."],
     ],
   },
@@ -174,7 +176,7 @@ export function HowItWorksPage() {
           {[
             ["24-hour plans", "A daily plan runs a full 24 hours from when it starts. Buy at 6:30 pm, book until 6:30 pm tomorrow."],
             ["Three receipts per delivery", "The shop, the customer and the rider each get their own copy, sent straight to WhatsApp."],
-            ["Office on standby", "Our dispatch team watches for failed deliveries and locked codes, and steps in to reschedule or reassign."],
+            ["Office on standby", "Our dispatch team sees riders arrive at customers, watches for failed deliveries and locked codes, steps in to reassign, and makes sure undelivered parcels get back to you."],
           ].map(([t, d]) => (
             <div data-reveal key={t} className="flex flex-col gap-2 border-t-4 border-steel pt-5">
               <h3 className="text-xl font-bold">{t}</h3>
