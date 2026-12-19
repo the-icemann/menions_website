@@ -55,7 +55,9 @@ export function Header() {
       <div className="gutter">
         <div className="container-site flex h-16 items-center justify-between gap-4">
           <Link to="/" className="rounded-md text-white outline-none focus-visible:ring-[3px] focus-visible:ring-ring/60 group-data-[scrolled]/header:text-foreground" aria-label={`${site.legalName} home`}>
-            <Logo name={site.legalName} />
+            <span data-header-logo className="inline-flex">
+              <Logo name={site.legalName} />
+            </span>
           </Link>
 
           <nav className="hidden items-center gap-1 min-[920px]:flex" aria-label="Main">

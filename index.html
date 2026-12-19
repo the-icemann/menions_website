@@ -13,12 +13,24 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Instrument+Sans:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
     <script>
+      // The logo welcome (src/components/site/intro.tsx): decided before the first paint so the page
+      // never flashes underneath it. Once per session, never with reduced motion.
+      try {
+        if (!sessionStorage.getItem("menions-intro-seen") && matchMedia("(prefers-reduced-motion: no-preference)").matches)
+          document.documentElement.classList.add("intro", "intro-logo");
+      } catch (e) {}
       try {
         var t = localStorage.getItem("menions-theme");
         if (t === "dark" || (!t && matchMedia("(prefers-color-scheme: dark)").matches)) document.documentElement.classList.add("dark");
       } catch (e) {}
     </script>
   </head>
+  <style>
+    /* Until the welcome is done: navy over everything, and the header's logo waits for the one flying in. */
+    html.intro body { background: #0b1433; }
+    html.intro #root::before { content: ""; position: fixed; inset: 0; z-index: 79; background: #0b1433; }
+    html.intro-logo [data-header-logo] { visibility: hidden; }
+  </style>
   <body>
     <div id="root"></div>
     <noscript>

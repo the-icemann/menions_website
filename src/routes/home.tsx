@@ -25,6 +25,7 @@ import { WhatsAppCta } from "@/components/site/whatsapp-cta"
 import { faq } from "@/content/faq"
 import { perDrop, plansQuery } from "@/content/plans"
 import { useReveal } from "@/hooks/use-reveal"
+import { afterIntro } from "@/components/site/intro"
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
 import { cn, ugx } from "@/lib/utils"
 
@@ -37,8 +38,8 @@ function Hero({ lowest }: { lowest: number }) {
     () => {
       const mm = gsap.matchMedia()
       mm.add(MOTION_OK, () => {
-        gsap
-          .timeline({ delay: 0.15 })
+        const intro = gsap
+          .timeline({ delay: 0.15, paused: true })
           .from("[data-eyebrow]", { autoAlpha: 0, y: 12, duration: 0.5 })
           .from("[data-word]", { yPercent: 110, duration: 1, stagger: 0.045, ease: "power4.out" }, "-=0.2")
           .from("[data-lede]", { autoAlpha: 0, y: 18, duration: 0.7 }, "-=0.6")
@@ -47,27 +48,33 @@ function Hero({ lowest }: { lowest: number }) {
         gsap.to("[data-glow]", { xPercent: -15, yPercent: 10, duration: 7, ease: "sine.inOut", yoyo: true, repeat: -1 })
         gsap.to("[data-glow-gold]", { xPercent: 18, yPercent: -12, duration: 9, ease: "sine.inOut", yoyo: true, repeat: -1 })
 
-        // The lowest price counts up as the facts arrive.
+        // The price count and the gold route run with the headline, on the same clock.
         const price = root.current!.querySelector<HTMLElement>("[data-count]")
         if (price) {
           const n = { v: 0 }
-          gsap.to(n, { v: lowest, duration: 1.6, delay: 1.3, ease: "power2.out", onUpdate: () => { price.textContent = ugx(n.v) } })
+          intro.to(n, { v: lowest, duration: 1.6, ease: "power2.out", onUpdate: () => { price.textContent = ugx(n.v) } }, 1.3)
         }
-
         // A gold route draws itself across the hero, then a rider (the glowing dot) keeps riding it.
         const road = root.current!.querySelector<SVGPathElement>("[data-road]")
         if (road) {
           const len = road.getTotalLength()
-          gsap.fromTo(road, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 2.4, delay: 0.5, ease: "power2.inOut" })
-          gsap.fromTo("[data-rider]", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, delay: 2.6 })
-          gsap.to("[data-rider]", {
-            motionPath: { path: road, align: road, alignOrigin: [0.5, 0.5] },
-            duration: 9, delay: 2.6, ease: "sine.inOut", repeat: -1, repeatDelay: 0.8,
-          })
-          gsap.fromTo("[data-rider-halo]", { scale: 0.6, autoAlpha: 0.7, transformOrigin: "50% 50%" }, { scale: 2.4, autoAlpha: 0, duration: 1.6, repeat: -1, ease: "power1.out" })
+          gsap.set(road, { strokeDasharray: len, strokeDashoffset: len })
+          intro
+            .to(road, { strokeDashoffset: 0, duration: 2.4, ease: "power2.inOut" }, 0.5)
+            .fromTo("[data-rider]", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4 }, 2.6)
+            .add(() => {
+              gsap.to("[data-rider]", {
+                motionPath: { path: road, align: road, alignOrigin: [0.5, 0.5] },
+                duration: 9, ease: "sine.inOut", repeat: -1, repeatDelay: 0.8,
+              })
+              gsap.fromTo("[data-rider-halo]", { scale: 0.6, autoAlpha: 0.7, transformOrigin: "50% 50%" }, { scale: 2.4, autoAlpha: 0, duration: 1.6, repeat: -1, ease: "power1.out" })
+            }, 2.6)
         }
+        // Held until the logo welcome has landed in the nav, so the hero comes alive in view.
+        const stopWaiting = afterIntro(() => intro.play())
         // Subtle depth: the phone drifts slower than the page.
         gsap.to("[data-phone]", { yPercent: 12, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } })
+        return stopWaiting
       })
       return () => mm.revert()
     },
