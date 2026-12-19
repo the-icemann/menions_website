@@ -63,10 +63,10 @@ export function PricingPage() {
         <div className="container-site flex flex-col gap-10">
           <div className="flex flex-col items-start justify-between gap-6 md:flex-row md:items-end">
             <SectionHeading eyebrow="Plans" title="Choose how long you want to plan ahead." />
-            <Tabs value={period} onValueChange={(v) => navigate({ search: { period: v as Period }, replace: true, resetScroll: false })}>
-              <TabsList>
+            <Tabs className="w-full md:w-auto" value={period} onValueChange={(v) => navigate({ search: { period: v as Period }, replace: true, resetScroll: false })}>
+              <TabsList className="w-full md:w-fit">
                 {(Object.keys(PERIOD_LABEL) as Period[]).map((p) => (
-                  <TabsTrigger key={p} value={p} className="px-5">
+                  <TabsTrigger key={p} value={p} className="min-w-0 px-2 text-[13px] min-[400px]:px-4 min-[400px]:text-sm sm:px-5">
                     {PERIOD_LABEL[p].tab}
                   </TabsTrigger>
                 ))}

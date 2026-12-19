@@ -107,12 +107,18 @@ export function Intro() {
       <div data-intro-bg className="absolute inset-0 bg-ink">
         <div className="grain absolute inset-0 text-white opacity-30" />
       </div>
-      <div data-intro-logo className="invisible relative flex items-center gap-4 font-display text-5xl font-extrabold tracking-tight text-white sm:gap-5 sm:text-7xl" style={{ transformOrigin: "50% 50%" }}>
+      {/* Sized from the screen width (and height, for phones held sideways), so it fits from a
+          320px phone to a wide monitor; the mark and the gap scale with the text (em). */}
+      <div
+        data-intro-logo
+        className="invisible relative flex max-w-[92vw] items-center gap-[0.3em] font-display font-extrabold tracking-tight text-white"
+        style={{ transformOrigin: "50% 50%", fontSize: "clamp(1.5rem, min(10vw, 13vh), 4.5rem)" }}
+      >
         <span className="relative">
           <span data-intro-mark className="block">
-            <LogoMark className="h-14 sm:h-20" />
+            <LogoMark className="h-[1.15em]" />
           </span>
-          <span data-intro-pen className="absolute -top-2 -bottom-2 w-[3px] -translate-x-1/2 rounded-full bg-gold shadow-[0_0_18px_4px_var(--gold)]" />
+          <span data-intro-pen className="absolute -top-[0.15em] -bottom-[0.15em] w-[3px] -translate-x-1/2 rounded-full bg-gold shadow-[0_0_18px_4px_var(--gold)]" />
         </span>
         <span className="relative whitespace-nowrap">
           {Array.from(name).map((ch, i) => (
@@ -120,7 +126,7 @@ export function Intro() {
               {ch === " " ? "\u00a0" : ch}
             </span>
           ))}
-          <span data-intro-line className="absolute -bottom-3 left-0 h-1.5 w-full origin-left rounded-full gold-metal bg-gold" />
+          <span data-intro-line className="absolute -bottom-[0.2em] left-0 h-[0.09em] min-h-1 w-full origin-left rounded-full gold-metal bg-gold" />
         </span>
       </div>
     </div>

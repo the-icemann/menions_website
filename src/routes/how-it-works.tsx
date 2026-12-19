@@ -154,7 +154,7 @@ export function HowItWorksPage() {
           <Tabs value={role} onValueChange={setRole} className="gap-8">
             <TabsList data-reveal className="w-full sm:w-fit">
               {ROLES.map((r) => (
-                <TabsTrigger key={r.id} value={r.id} className="px-3 sm:px-5">
+                <TabsTrigger key={r.id} value={r.id} className="min-w-0 px-2 text-[13px] max-[399px]:[&>svg]:hidden min-[400px]:px-3 min-[400px]:text-sm sm:px-5">
                   <r.icon /> {r.label}
                 </TabsTrigger>
               ))}
