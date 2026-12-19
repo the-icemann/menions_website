@@ -199,7 +199,7 @@ export function JobsPage() {
             ))}
           </ol>
           <p data-reveal className="flex items-start gap-3 text-sm text-white/60">
-            <ShieldCheckIcon className="mt-0.5 size-5 shrink-0 text-silver" />
+            <ShieldCheckIcon className="mt-0.5 size-5 shrink-0 text-gold" />
             Our bikes are tracked by GPS, and every shift, check-in and bike handover is recorded, so a rider who does the job right is never blamed for someone else's mistake.
           </p>
         </div>

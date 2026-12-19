@@ -110,7 +110,7 @@ export function RouteJourney() {
           </text>
           {/* route */}
           <path d={ROUTE} fill="none" className="stroke-foreground/12" strokeWidth="14" strokeLinecap="round" />
-          <path data-route d={ROUTE} fill="none" className="stroke-steel" strokeWidth="8" strokeLinecap="round" />
+          <path data-route d={ROUTE} fill="none" className="stroke-gold" strokeWidth="8" strokeLinecap="round" />
           {/* shop */}
           <g transform="translate(70 318)">
             <circle r="20" className="fill-ink dark:fill-card stroke-silver" strokeWidth="3" />
@@ -134,7 +134,7 @@ export function RouteJourney() {
           </g>
           {/* boda */}
           <g data-boda>
-            <circle r="17" className="metal fill-silver stroke-ink dark:stroke-transparent" strokeWidth="2" />
+            <circle r="17" className="fill-gold stroke-ink dark:stroke-transparent" strokeWidth="2" />
             <g transform="translate(-9 -9) scale(0.75)" className="text-[oklch(0.2_0.06_268)]">
               <circle cx="5" cy="17" r="3.5" fill="none" stroke="currentColor" strokeWidth="2.6" />
               <circle cx="19" cy="17" r="3.5" fill="none" stroke="currentColor" strokeWidth="2.6" />
@@ -146,7 +146,7 @@ export function RouteJourney() {
           <span className="flex items-center gap-2">
             <BikeIcon className="size-4" /> MNI-0142
           </span>
-          <span className="rounded-full bg-silver px-2.5 py-1 font-medium text-[oklch(0.2_0.06_268)]" aria-live="polite">
+          <span className="rounded-full bg-gold px-2.5 py-1 font-medium text-[oklch(0.2_0.06_268)]" aria-live="polite">
             {still ? "DELIVERED" : STAGES[active].code}
           </span>
         </div>
@@ -166,7 +166,7 @@ export function RouteJourney() {
                 done && "opacity-80 lg:opacity-70"
               )}
             >
-              <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl transition-colors duration-500", on ? "bg-silver text-[oklch(0.2_0.06_268)]" : "bg-muted text-muted-foreground")}>
+              <span className={cn("grid size-11 shrink-0 place-items-center rounded-xl transition-colors duration-500", on ? "bg-gold text-[oklch(0.2_0.06_268)]" : "bg-muted text-muted-foreground")}>
                 <Icon className="size-5" />
               </span>
               <span className="flex min-w-0 flex-col gap-1">

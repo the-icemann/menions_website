@@ -16,11 +16,11 @@ export function Footer() {
           <div className="flex flex-col gap-3">
             <span className="font-mono text-xs uppercase tracking-[0.18em] text-silver">Pages</span>
             {NAV.map((n) => (
-              <Link key={n.to} to={n.to} className="w-fit text-white/80 transition-colors hover:text-silver">
+              <Link key={n.to} to={n.to} className="w-fit text-white/80 transition-colors hover:text-gold">
                 {n.label}
               </Link>
             ))}
-            <a href={site.privacyUrl} className="w-fit text-white/80 transition-colors hover:text-silver">
+            <a href={site.privacyUrl} className="w-fit text-white/80 transition-colors hover:text-gold">
               Privacy
             </a>
           </div>
@@ -29,19 +29,19 @@ export function Footer() {
             <span>{site.address}</span>
             {site.hours && <span>{site.hours}</span>}
             {displayNumber("inquiries") && (
-              <a href={whatsappLink("Hi Menions!", "inquiries")!} target="_blank" rel="noreferrer" className="tabular w-fit transition-colors hover:text-silver">
+              <a href={whatsappLink("Hi Menions!", "inquiries")!} target="_blank" rel="noreferrer" className="tabular w-fit transition-colors hover:text-gold">
                 Questions: {displayNumber("inquiries")}
               </a>
             )}
             {displayNumber("service") && (
-              <a href={site.channel.active ? "/get-started" : whatsappLink("Hi Menions!")!} target={site.channel.active ? undefined : "_blank"} rel="noreferrer" className="tabular w-fit transition-colors hover:text-silver">
+              <a href={site.channel.active ? "/get-started" : whatsappLink("Hi Menions!")!} target={site.channel.active ? undefined : "_blank"} rel="noreferrer" className="tabular w-fit transition-colors hover:text-gold">
                 Bookings: {displayNumber("service")}
                 {site.channel.active && <span className="block text-xs text-white/60">Save as “{site.channel.saveAs}” · sign up to be activated</span>}
               </a>
             )}
             {site.phone && <span className="tabular">{site.phone}</span>}
             {site.email && (
-              <a href={`mailto:${site.email}`} className="w-fit break-all transition-colors hover:text-silver">
+              <a href={`mailto:${site.email}`} className="w-fit break-all transition-colors hover:text-gold">
                 {site.email}
               </a>
             )}

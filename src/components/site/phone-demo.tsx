@@ -124,7 +124,7 @@ export function PhoneDemo({ className }: { className?: string }) {
   return (
     <div ref={root} className={cn("relative mx-auto w-full max-w-[19rem]", className)}>
       {/* floating location chip */}
-      <div data-pin className="absolute -left-10 bottom-16 z-10 hidden items-center gap-2 rounded-full bg-silver px-3 py-2 text-xs font-bold text-[oklch(0.2_0.06_268)] shadow-lg sm:flex">
+      <div data-pin className="absolute -left-10 bottom-16 z-10 hidden items-center gap-2 rounded-full bg-gold px-3 py-2 text-xs font-bold text-[oklch(0.2_0.06_268)] shadow-lg sm:flex">
         <MapPinIcon className="size-4" /> Location shared
       </div>
       <div className="rounded-[2.6rem] bg-[oklch(0.16_0.02_268)] p-2.5 shadow-[0_40px_80px_-30px_rgb(0_0_0/0.6)] ring-1 ring-white/10">

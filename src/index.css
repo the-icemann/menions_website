@@ -3,10 +3,10 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/* Brand: deep navy + brushed silver, taken from the logo. Display: Bricolage Grotesque. Body: Instrument Sans. Codes: JetBrains Mono. */
+/* Brand: deep navy + brushed silver, taken from the logo, warmed with amber gold (the boda's safety-tape yellow). Display: Bricolage Grotesque. Body: Instrument Sans. Codes: JetBrains Mono. */
 :root {
   --radius: 0.85rem;
-  --background: oklch(0.982 0.004 260);
+  --background: #f3f4f6;
   --foreground: oklch(0.2 0.06 266);
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.2 0.06 266);
@@ -36,6 +36,11 @@
   --bubble-in: oklch(1 0 0);
   --bubble-out: oklch(0.93 0.07 145);
   --chat-bg: oklch(0.94 0.015 85);
+  /* amber gold: fills and highlights; gold-ink is for gold text on light backgrounds (readable) */
+  --gold: #f2a922;
+  --gold-bright: #ffc24d;
+  --gold-ink: #8f5a06;
+  --gold-soft: #fdf1d6;
 }
 
 .dark {
@@ -65,6 +70,10 @@
   --bubble-in: oklch(0.27 0.03 250);
   --bubble-out: oklch(0.38 0.07 160);
   --chat-bg: oklch(0.19 0.02 250);
+  --gold: #f2a922;
+  --gold-bright: #ffc24d;
+  --gold-ink: #ffc24d;
+  --gold-soft: oklch(0.3 0.06 75);
 }
 
 @theme inline {
@@ -103,6 +112,10 @@
   --color-bubble-in: var(--bubble-in);
   --color-bubble-out: var(--bubble-out);
   --color-chat-bg: var(--chat-bg);
+  --color-gold: var(--gold);
+  --color-gold-bright: var(--gold-bright);
+  --color-gold-ink: var(--gold-ink);
+  --color-gold-soft: var(--gold-soft);
 }
 
 @layer base {
@@ -123,7 +136,7 @@
     text-wrap: balance;
   }
   ::selection {
-    background: var(--silver);
+    background: var(--gold);
     color: oklch(0.2 0.06 268);
   }
 }
@@ -143,7 +156,7 @@
     @apply mx-auto w-full max-w-6xl;
   }
   .hazard {
-    background-image: repeating-linear-gradient(-45deg, var(--silver) 0 10px, var(--ink) 10px 20px);
+    background-image: repeating-linear-gradient(-45deg, var(--gold) 0 10px, var(--ink) 10px 20px);
   }
   /* brushed-metal finish, like the logo lettering */
   .metal {
@@ -162,10 +175,44 @@
   .tabular {
     font-variant-numeric: tabular-nums;
   }
+  /* polished amber, the gold counterpart of .metal */
+  .gold-metal {
+    background-image: linear-gradient(135deg, #ffd27a 0%, #f2a922 42%, #ffc24d 64%, #d98f0f 100%);
+  }
+  /* a light sweep across gold buttons: once soon after load, then every few seconds */
+  .shine {
+    position: relative;
+    overflow: hidden;
+    isolation: isolate;
+  }
+  .shine::after {
+    content: "";
+    position: absolute;
+    inset: -40% auto -40% -60%;
+    width: 45%;
+    transform: skewX(-20deg) translateX(-120%);
+    background: linear-gradient(90deg, transparent, rgb(255 255 255 / 0.65), transparent);
+    animation: shine 6s ease-in-out 1.6s infinite;
+    pointer-events: none;
+    z-index: -1;
+  }
+  .shine:hover::after {
+    animation-duration: 1.1s;
+    animation-delay: 0s;
+  }
+}
+
+@keyframes shine {
+  0% { transform: skewX(-20deg) translateX(-120%); }
+  22%, 100% { transform: skewX(-20deg) translateX(420%); }
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .shine::after {
+    animation: none;
+    display: none;
   }
 }

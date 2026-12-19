@@ -69,7 +69,7 @@ export function Header() {
                 {({ isActive }) => (
                   <>
                     {item.label}
-                    {isActive && <span className="absolute inset-x-2.5 -bottom-0.5 lg:inset-x-3.5 h-[3px] rounded-full bg-silver group-data-[scrolled]/header:bg-steel" />}
+                    {isActive && <span className="absolute inset-x-2.5 -bottom-0.5 lg:inset-x-3.5 h-[3px] rounded-full bg-gold group-data-[scrolled]/header:bg-steel" />}
                   </>
                 )}
               </Link>

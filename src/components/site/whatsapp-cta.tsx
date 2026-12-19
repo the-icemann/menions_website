@@ -9,7 +9,7 @@ type Props = {
   message?: string
   /** Which Get started form opens while we're on the sandbox channel. */
   as?: "shop" | "rider"
-  variant?: "silver" | "whatsapp" | "default" | "outline"
+  variant?: "gold" | "silver" | "whatsapp" | "default" | "outline"
   size?: "default" | "lg" | "sm"
   className?: string
 }
@@ -18,7 +18,7 @@ type Props = {
  * Opens a chat with the business number. While we're on the sandbox channel it opens the Get started
  * form (a number must be activated before it can chat); until a number is set, the contact page.
  */
-export function WhatsAppCta({ children = "Start on WhatsApp", message = "Hi Menions, I'd like to register my shop.", as = "shop", variant = "silver", size = "lg", className }: Props) {
+export function WhatsAppCta({ children = "Start on WhatsApp", message = "Hi Menions, I'd like to register my shop.", as = "shop", variant = "gold", size = "lg", className }: Props) {
   const href = site.channel.active ? null : whatsappLink(message)
   const content = (
     <>

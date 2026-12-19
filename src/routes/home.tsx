@@ -28,6 +28,9 @@ import { useReveal } from "@/hooks/use-reveal"
 import { gsap, MOTION_OK, useGSAP } from "@/lib/gsap"
 import { cn, ugx } from "@/lib/utils"
 
+// The hero's road: in from the left, winding behind the headline, out past the phone.
+const HERO_ROAD = "M-40 610 C 160 560, 220 650, 380 590 S 560 420, 700 470 S 900 600, 1000 420 S 1120 160, 1260 120"
+
 function Hero({ lowest }: { lowest: number }) {
   const root = useRef<HTMLElement>(null)
   useGSAP(
@@ -42,6 +45,27 @@ function Hero({ lowest }: { lowest: number }) {
           .from("[data-cta] > *", { autoAlpha: 0, y: 18, stagger: 0.1, duration: 0.6 }, "-=0.5")
           .from("[data-fact]", { autoAlpha: 0, y: 14, stagger: 0.08, duration: 0.5 }, "-=0.4")
         gsap.to("[data-glow]", { xPercent: -15, yPercent: 10, duration: 7, ease: "sine.inOut", yoyo: true, repeat: -1 })
+        gsap.to("[data-glow-gold]", { xPercent: 18, yPercent: -12, duration: 9, ease: "sine.inOut", yoyo: true, repeat: -1 })
+
+        // The lowest price counts up as the facts arrive.
+        const price = root.current!.querySelector<HTMLElement>("[data-count]")
+        if (price) {
+          const n = { v: 0 }
+          gsap.to(n, { v: lowest, duration: 1.6, delay: 1.3, ease: "power2.out", onUpdate: () => { price.textContent = ugx(n.v) } })
+        }
+
+        // A gold route draws itself across the hero, then a rider (the glowing dot) keeps riding it.
+        const road = root.current!.querySelector<SVGPathElement>("[data-road]")
+        if (road) {
+          const len = road.getTotalLength()
+          gsap.fromTo(road, { strokeDasharray: len, strokeDashoffset: len }, { strokeDashoffset: 0, duration: 2.4, delay: 0.5, ease: "power2.inOut" })
+          gsap.fromTo("[data-rider]", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.4, delay: 2.6 })
+          gsap.to("[data-rider]", {
+            motionPath: { path: road, align: road, alignOrigin: [0.5, 0.5] },
+            duration: 9, delay: 2.6, ease: "sine.inOut", repeat: -1, repeatDelay: 0.8,
+          })
+          gsap.fromTo("[data-rider-halo]", { scale: 0.6, autoAlpha: 0.7, transformOrigin: "50% 50%" }, { scale: 2.4, autoAlpha: 0, duration: 1.6, repeat: -1, ease: "power1.out" })
+        }
         // Subtle depth: the phone drifts slower than the page.
         gsap.to("[data-phone]", { yPercent: 12, ease: "none", scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true } })
       })
@@ -51,7 +75,7 @@ function Hero({ lowest }: { lowest: number }) {
   )
 
   const facts = [
-    { k: ugx(lowest), v: "lowest price per delivery" },
+    { k: ugx(lowest), v: "lowest price per delivery", count: true },
     { k: "0 apps", v: "it all runs in WhatsApp" },
     { k: "4-digit", v: "code proves every handover" },
   ]
@@ -59,12 +83,21 @@ function Hero({ lowest }: { lowest: number }) {
   return (
     <section ref={root} className="relative overflow-hidden bg-ink text-white">
       <div data-glow className="pointer-events-none absolute -left-32 top-10 size-[36rem] rounded-full bg-silver/15 blur-3xl" aria-hidden="true" />
+      <div data-glow-gold className="pointer-events-none absolute -right-24 bottom-0 size-[30rem] rounded-full bg-gold/20 blur-3xl" aria-hidden="true" />
+      <svg className="pointer-events-none absolute inset-0 size-full opacity-70" viewBox="0 0 1200 700" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <path d={HERO_ROAD} fill="none" stroke="white" strokeOpacity="0.06" strokeWidth="26" strokeLinecap="round" />
+        <path data-road d={HERO_ROAD} fill="none" className="stroke-gold" strokeOpacity="0.55" strokeWidth="3" strokeLinecap="round" />
+        <g data-rider style={{ visibility: "hidden" }}>
+          <circle data-rider-halo r="9" className="fill-gold" />
+          <circle r="6" className="fill-gold-bright" />
+        </g>
+      </svg>
       <div className="grain pointer-events-none absolute inset-0 text-white opacity-40" aria-hidden="true" />
       <div className="gutter relative pt-[calc(env(safe-area-inset-top,0px)+7.5rem)] pb-16 sm:pb-24">
         <div className="container-site grid items-center gap-14 lg:grid-cols-[1.15fr_0.85fr]">
           <div className="flex flex-col gap-6">
             <span data-eyebrow className="flex w-fit items-center gap-2 rounded-full border border-white/15 bg-white/5 px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.18em] text-silver">
-              <span className="size-1.5 animate-pulse rounded-full bg-silver" /> Kampala · deliveries on WhatsApp
+              <span className="size-1.5 animate-pulse rounded-full bg-gold" /> Kampala · deliveries on WhatsApp
             </span>
             <h1 className="text-[2.6rem] font-extrabold leading-[0.98] sm:text-6xl lg:text-7xl">
               <SplitWords text="Your shop's delivery rider, one WhatsApp message away." highlight={["one", "WhatsApp", "message"]} />
@@ -83,7 +116,7 @@ function Hero({ lowest }: { lowest: number }) {
             <dl className="mt-4 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-6">
               {facts.map((f) => (
                 <div data-fact key={f.v} className="flex flex-col gap-1">
-                  <dt className="tabular font-display text-lg font-extrabold text-silver sm:text-2xl">{f.k}</dt>
+                  <dt data-count={f.count ? "" : undefined} className="tabular font-display text-lg font-extrabold text-gold sm:text-2xl">{f.k}</dt>
                   <dd className="text-xs leading-snug text-white/60 sm:text-sm">{f.v}</dd>
                 </div>
               ))}
@@ -151,7 +184,7 @@ export function HomePage() {
             {OFFER.map((o, i) => (
               <div data-reveal key={o.title} className="group relative flex flex-col gap-4 overflow-hidden rounded-3xl border bg-card p-7">
                 <span className="absolute right-6 top-5 font-mono text-5xl font-medium text-muted-foreground/15">0{i + 1}</span>
-                <span className="grid size-12 place-items-center rounded-2xl bg-silver text-[oklch(0.2_0.06_268)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
+                <span className="grid size-12 place-items-center rounded-2xl gold-metal bg-gold text-[oklch(0.2_0.06_268)] transition-transform duration-300 group-hover:-rotate-6 group-hover:scale-110">
                   <o.icon className="size-6" />
                 </span>
                 <h3 className="text-xl font-bold">{o.title}</h3>
