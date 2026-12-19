@@ -1,5 +1,4 @@
 import { useRef, useState } from "react"
-import { FileWarningIcon } from "lucide-react"
 import { PageHero } from "@/components/site/page-hero"
 import { terms, TERMS_VERSION } from "@/content/terms"
 import { site } from "@/content/site"
@@ -54,12 +53,6 @@ export function TermsPage() {
           </nav>
 
           <article data-terms className="flex min-w-0 max-w-3xl flex-col gap-12">
-            <div className="flex gap-3 rounded-2xl border border-steel/40 bg-silver-soft p-5 text-sm leading-relaxed">
-              <FileWarningIcon className="mt-0.5 size-5 shrink-0" />
-              <p>
-                <strong>Draft for review.</strong> These terms describe how the service works today. They are not final until reviewed by a lawyer; section 11 in particular still needs legal advice.
-              </p>
-            </div>
             {terms.map((t) => (
               <section key={t.id} id={t.id} className="flex scroll-mt-28 flex-col gap-3">
                 <h2 className="text-2xl font-extrabold sm:text-3xl">{t.title}</h2>

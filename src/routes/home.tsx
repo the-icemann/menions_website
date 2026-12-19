@@ -12,6 +12,7 @@ import {
   ReceiptTextIcon,
   ShieldCheckIcon,
   SmartphoneIcon,
+  SparklesIcon,
 } from "lucide-react"
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/components/ui/accordion"
 import { Button } from "@/components/ui/button"
@@ -21,6 +22,7 @@ import { RouteJourney } from "@/components/site/route-journey"
 import { SectionHeading } from "@/components/site/section-heading"
 import { SplitWords } from "@/components/site/split-words"
 import { Ticker } from "@/components/site/ticker"
+import { TRIAL, TrialOffer } from "@/components/site/trial-offer"
 import { WhatsAppCta } from "@/components/site/whatsapp-cta"
 import { faq } from "@/content/faq"
 import { perDrop, plansQuery } from "@/content/plans"
@@ -44,6 +46,7 @@ function Hero({ lowest }: { lowest: number }) {
           .from("[data-word]", { yPercent: 110, duration: 1, stagger: 0.045, ease: "power4.out" }, "-=0.2")
           .from("[data-lede]", { autoAlpha: 0, y: 18, duration: 0.7 }, "-=0.6")
           .from("[data-cta] > *", { autoAlpha: 0, y: 18, stagger: 0.1, duration: 0.6 }, "-=0.5")
+          .from("[data-cta-note]", { autoAlpha: 0, y: 10, duration: 0.5 }, "-=0.3")
           .from("[data-fact]", { autoAlpha: 0, y: 14, stagger: 0.08, duration: 0.5 }, "-=0.4")
         gsap.to("[data-glow]", { xPercent: -15, yPercent: 10, duration: 7, ease: "sine.inOut", yoyo: true, repeat: -1 })
         gsap.to("[data-glow-gold]", { xPercent: 18, yPercent: -12, duration: 9, ease: "sine.inOut", yoyo: true, repeat: -1 })
@@ -120,6 +123,10 @@ function Hero({ lowest }: { lowest: number }) {
                 </Link>
               </Button>
             </div>
+            <p data-cta-note className="flex items-center gap-2 text-sm text-white/80">
+              <SparklesIcon className="size-4 text-gold" />
+              New shops get their first {TRIAL.drops} deliveries free, to use within {TRIAL.days} days.
+            </p>
             <dl className="mt-4 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-6">
               {facts.map((f) => (
                 <div data-fact key={f.v} className="flex flex-col gap-1">
@@ -248,6 +255,7 @@ export function HomePage() {
               </div>
             ))}
           </div>
+          <TrialOffer />
         </div>
       </section>
 
@@ -306,7 +314,7 @@ export function ClosingCta() {
         <div className="flex flex-col items-start justify-between gap-8 p-8 pt-12 sm:p-12 sm:pt-16 md:flex-row md:items-end">
           <div className="flex max-w-xl flex-col gap-3">
             <h2 className="text-4xl font-extrabold leading-[1.02] sm:text-5xl">Your next order could be on a boda in minutes.</h2>
-            <p className="text-lg opacity-80">Say hi on WhatsApp. The assistant registers your shop and shows you the plans.</p>
+            <p className="text-lg opacity-80">Say hi on WhatsApp. The assistant registers your shop, and your first {TRIAL.drops} deliveries are on us.</p>
           </div>
           <WhatsAppCta variant="default" className="bg-[oklch(0.2_0.06_268)] text-white hover:bg-[oklch(0.26_0.07_268)]">
             Register my shop
