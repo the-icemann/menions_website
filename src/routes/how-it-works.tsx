@@ -14,7 +14,7 @@ const ONBOARDING = [
     ? { title: "Sign up, then say hi", text: `Fill in Get started and we'll WhatsApp you a one-tap activation link. Save ${site.channel.display} as “${site.channel.saveAs}”, our channel while Meta verifies our own number, then send hi. The assistant asks for your shop name, owner, what you sell and how many deliveries you expect a day.` }
     : { title: "Say hi on WhatsApp", text: "Message our number and agree to the privacy notice. The assistant asks for your shop name, owner, what you sell and how many deliveries you expect a day." },
   { title: "Drop your pickup pin", text: "Share your shop's location and add a landmark, building or floor so riders walk straight in. Then send 1 to 3 photos of what you sell." },
-  { title: "Choose a plan, or try it free", text: "Daily, weekly, monthly, or the No-Expiry Bundle: we recommend one based on your expected deliveries. New shops can tap Try free instead, for 5 free deliveries within 5 days." },
+  { title: "Choose a plan, or try it free", text: "Daily, weekly, monthly, or the No-Expiry Bundle: we recommend one based on your expected deliveries. New shops can tap Try free instead: 2 free deliveries within 5 days, then 3 extra deliveries on a first weekly, monthly or bundle plan." },
   { title: "Pay by Mobile Money", text: `Send the amount by MTN or Airtel Mobile Money to ${site.momoPayNumber ?? "our Menions number"} with the payment reference we give you, then tap I've paid. Nothing to pay on the free trial.` },
   { title: "Quick review, then start booking", text: "We check new shops before the first plan or trial starts. Once approved, it starts and the menu opens. Renewals start straight away." },
 ]

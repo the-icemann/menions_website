@@ -15,7 +15,7 @@ export const faq = [
   },
   {
     q: "Can I try Menions before paying?",
-    a: "Yes. A new shop can take a free trial instead of buying its first plan: 5 deliveries to use within 5 days. Tap Try free when the assistant shows you the plans. We review your shop as usual, and the 5 days start when we approve it. It's once per shop, there's nothing to pay and no card or Mobile Money details are needed. Buying a plan during the trial starts that plan straight away and ends the trial.",
+    a: "Yes. A new shop can take a free trial instead of buying its first plan: 2 deliveries to use within 5 days. Tap Try free when the assistant shows you the plans. We review your shop as usual, and the 5 days start when we approve it. If a trial delivery fails, the drop comes straight back so you can try again. Then buy your first weekly, monthly or bundle plan during the trial or within 7 days of it ending, and you get 3 extra deliveries on top. It's once per shop, there's nothing to pay for the trial and no card or Mobile Money details are needed. Buying a plan during the trial starts that plan straight away and ends the trial.",
   },
   {
     q: "How do I pay for a plan?",
