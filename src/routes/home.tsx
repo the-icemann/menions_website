@@ -125,7 +125,7 @@ function Hero({ lowest }: { lowest: number }) {
             </div>
             <p data-cta-note className="flex items-center gap-2 text-sm text-white/80">
               <SparklesIcon className="size-4 text-gold" />
-              New shops get their first {TRIAL.drops} deliveries free, to use within {TRIAL.days} days.
+              New shops get {TRIAL.drops} deliveries free, then {TRIAL.extra} extra on their first weekly plan or longer.
             </p>
             <dl className="mt-4 grid max-w-xl grid-cols-3 gap-3 border-t border-white/10 pt-6">
               {facts.map((f) => (

@@ -3,7 +3,7 @@
  * README "Assumptions" and app/plans.py, app/orders.py). Reviewed by a lawyer and approved for
  * publication in December 2026. When the system changes, update these terms and the version.
  */
-export const TERMS_VERSION = "Version 5 · 19 December 2026"
+export const TERMS_VERSION = "Version 6 · 23 December 2026"
 
 export type TermsSection = { id: string; title: string; body: string[] }
 
@@ -39,7 +39,8 @@ export const terms: TermsSection[] = [
     title: "4. Plans and drops",
     body: [
       "Deliveries are paid for in advance through plans. Each plan includes a number of drops, and one drop is one delivery.",
-      "Free trial: a new shop that has not bought a plan may instead take a free trial of 5 drops, once per shop. It starts when we approve the shop and ends 5 days later or when the drops are used, whichever comes first. Unused trial drops expire and have no cash value. Buying a plan during the trial starts that plan at once and ends the trial. We may change or withdraw the free trial for shops that have not yet taken it.",
+      "Free trial: a new shop that has not bought a plan may instead take a free trial of 2 drops, once per shop. It starts when we approve the shop and ends 5 days later. Unused trial drops expire and have no cash value. Buying a plan during the trial starts that plan at once and ends the trial. We may change or withdraw the free trial for shops that have not yet taken it.",
+      "Extra drops after the trial: a shop's first weekly, monthly or No-Expiry Bundle plan, bought during its free trial or within 7 days after the trial ends, comes with 3 extra drops added to that plan. They follow that plan's rules and expire with it. Daily plans do not come with extra drops. The offer applies once per shop and has no cash value.",
       "A plan starts when your payment has been received (for a new shop, once the shop has also been approved), not when you send it. Daily plans run for 24 hours from that moment, weekly plans for 7 days, and monthly plans until the same day and time the following month (or the last day of that month if it is shorter). The No-Expiry Bundle has no end date: its drops last until they are used.",
       "Drops not used before a plan ends expire and are not refunded, and they do not carry over to a new plan.",
       "Paying again for the same plan while it is running does not replace it: the new plan waits and starts when the current one ends or its drops run out. Only one renewal can wait at a time. Choosing a different plan starts it immediately, and any drops left on the old plan expire; we warn you before you pay.",
@@ -90,6 +91,7 @@ export const terms: TermsSection[] = [
       "If a rider cannot deliver (for example the customer cannot be reached, refuses the parcel, or the address is wrong), you receive a failed delivery notice. A rider can only mark a delivery as failed after confirming, with a location check-in, that they reached the delivery location, unless our office records the failure itself.",
       "The rider brings the parcel back to our office and we tell you when it is there. You can then collect it from our office, ask us to bring it back to you, or ask us to deliver it again.",
       "Our office reviews every failed delivery. If we approve it, the drop goes back to the plan it came from, as long as that plan is still running; a drop from a plan that has ended cannot be given back. If we do not approve it, the drop stays used and we tell you why.",
+      "A delivery that fails while your shop is on the free trial gets its drop back straight away, without waiting for our review, as long as the trial is still running.",
       "Delivering the parcel again uses a drop only if the drop for the failed attempt was given back; otherwise it is free. You need a drop left on a running plan for a delivery that uses one.",
     ],
   },
