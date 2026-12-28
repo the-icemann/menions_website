@@ -2,8 +2,10 @@
  * Terms of service. Written from how the Menions system actually behaves (see the backend
  * README "Assumptions" and app/plans.py, app/orders.py). Reviewed by a lawyer and approved for
  * publication in December 2026. When the system changes, update these terms and the version.
+ * Version 7 (company bikes only, the delivery code message, the ID behind each shop) has not
+ * been reviewed by the lawyer yet.
  */
-export const TERMS_VERSION = "Version 6 · 23 December 2026"
+export const TERMS_VERSION = "Version 7 · 28 December 2026"
 
 export type TermsSection = { id: string; title: string; body: string[] }
 
@@ -13,6 +15,7 @@ export const terms: TermsSection[] = [
     title: "1. What Menions does",
     body: [
       "Menions is a boda delivery service for businesses in Kampala, operated by Menions Hub. A merchant books a delivery on WhatsApp, the customer shares where they are, and one of our riders collects the parcel from the merchant and delivers it.",
+      "Our riders work on Menions electric bikes, on shifts we roster, with every bike handover and delivery recorded. We do not send riders on their own motorbikes.",
       "We only deliver. We do not sell, collect payment for, or hold money for the goods we carry. Payment for goods is agreed directly between the merchant and their customer.",
     ],
   },
