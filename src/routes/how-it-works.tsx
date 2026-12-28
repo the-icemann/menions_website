@@ -27,7 +27,8 @@ const ROLES = [
     intro: "Everything from your WhatsApp menu.",
     steps: [
       ["Book a delivery", "Choose a recent customer, share a contact card, or type a name and number. Describe the package and add any notes."],
-      ["Send the link, or share the location yourself", "Forward the link we give you and your customer shares their location in one tap. Or ask where they are and tap Share their location: you get the delivery code to pass on."],
+      ["Forward the delivery code", "Right after you book, we send you a message written to your customer with their 4-digit delivery code. Forward it to them as it is: the rider hands over the parcel only when they give that code. My orders shows it again."],
+      ["Send the link, or share the location yourself", "Forward the link we give you and your customer shares their location in one tap. Or ask where they are and tap Share their location."],
       ["Watch it move", "You're told when the customer shares their location, which rider is coming, and when the parcel is picked up."],
       ["Get your receipt", "The moment the code is entered you get a delivery receipt. Check My orders or My plan any time."],
       ["Cancel if plans change", "Cancel any time before pickup and the drop goes back to your plan."],
@@ -42,7 +43,7 @@ const ROLES = [
     steps: [
       ["Share your location", "You get a message from Menions about your parcel. Tap Send location, or 📎 → Location."],
       ["Add directions", "Optional: tell the rider the gate colour, the floor, or a nearby landmark."],
-      ["Get your code", "When the rider sets off you receive their name, number, an arrival estimate and a 4-digit delivery code."],
+      ["Get your code", "The shop forwards you a message with your 4-digit delivery code. If you chat with us on WhatsApp, we send it too, with the rider's name, number and an arrival estimate."],
       ["Hand over the code", "Give the code only once the parcel is in your hands. You get your own delivery receipt."],
     ],
   },

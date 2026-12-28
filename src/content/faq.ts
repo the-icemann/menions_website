@@ -23,7 +23,7 @@ export const faq = [
   },
   {
     q: "Why does a new shop wait after paying?",
-    a: "We check every new shop before its first plan (or free trial) starts, using the details and the 1 to 3 photos of what you sell that you send when you register. Once we approve the shop, the plan starts from that moment and your menu opens. If we can't take the shop on, your payment is refunded to your Mobile Money. Renewals start at once.",
+    a: "We check every new shop before its first plan (or free trial) starts, using the details, the 1 to 3 photos of what you sell and the ID of the shop's owner or representative that you send when you register. Once we approve the shop, the plan starts from that moment and your menu opens. If we can't take the shop on, your payment is refunded to your Mobile Money. Renewals start at once.",
   },
   {
     q: "Do I need EFRIS, a TIN or VAT registration?",
@@ -35,7 +35,7 @@ export const faq = [
   },
   {
     q: "What if my customer has never chatted with Menions?",
-    a: "After you book, we send you a link to forward to your customer. When they tap it, WhatsApp opens a chat with us, and they can share their location in one tap. Or share it for them: ask where they are, tap Share their location, and send that place (a forwarded location or a Google Maps link works too). We then give you the 4-digit delivery code to pass on.",
+    a: "After you book, we send you a link to forward to your customer. When they tap it, WhatsApp opens a chat with us, and they can share their location in one tap. Or share it for them: ask where they are, tap Share their location, and send that place (a forwarded location or a Google Maps link works too). Either way, forward them the delivery code message we send you when you book.",
   },
   {
     q: "How do I know the parcel really arrived?",

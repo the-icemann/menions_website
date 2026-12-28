@@ -2,8 +2,10 @@
  * Terms of service. Written from how the Menions system actually behaves (see the backend
  * README "Assumptions" and app/plans.py, app/orders.py). Reviewed by a lawyer and approved for
  * publication in December 2026. When the system changes, update these terms and the version.
+ * Version 7 (company bikes only, the delivery code message, the ID behind each shop) has not
+ * been reviewed by the lawyer yet.
  */
-export const TERMS_VERSION = "Version 6 · 23 December 2026"
+export const TERMS_VERSION = "Version 7 · 28 December 2026"
 
 export type TermsSection = { id: string; title: string; body: string[] }
 
@@ -13,6 +15,7 @@ export const terms: TermsSection[] = [
     title: "1. What Menions does",
     body: [
       "Menions is a boda delivery service for businesses in Kampala, operated by Menions Hub. A merchant books a delivery on WhatsApp, the customer shares where they are, and one of our riders collects the parcel from the merchant and delivers it.",
+      "Our riders work on Menions electric bikes, on shifts we roster, with every bike handover and delivery recorded. We do not send riders on their own motorbikes.",
       "We only deliver. We do not sell, collect payment for, or hold money for the goods we carry. Payment for goods is agreed directly between the merchant and their customer.",
     ],
   },
@@ -30,6 +33,7 @@ export const terms: TermsSection[] = [
     title: "3. Merchant accounts",
     body: [
       "To use Menions a business registers on WhatsApp with its shop name, owner name, what it sells, a pickup location, a landmark and 1 to 3 photos of what it sells. The WhatsApp number used to register is the account.",
+      "The person registering also gives their identity: whether they are the owner or represent the owner, their name, their National ID number (or passport or other ID number) and a photo of that ID. Shops registered before we asked for this are asked from their WhatsApp menu. We keep it to know who is behind each shop. Only our office sees it, and we give it to the police only if a delivery is linked to a crime.",
       "We review every new shop before its first plan or free trial starts. If we approve it, the plan or trial starts from that moment. If we decline a shop that has paid, we tell you why and refund your payment in full to the Mobile Money account it came from. A shop on the free trial has paid nothing, so there is nothing to refund.",
       "You must give accurate details and keep your pickup location up to date. We may suspend an account that gives false information, misuses the service or breaks these terms.",
     ],
@@ -71,7 +75,8 @@ export const terms: TermsSection[] = [
     id: "delivery",
     title: "7. Delivery and the delivery code",
     body: [
-      "When a rider picks up a parcel, your customer receives a 4-digit delivery code. They should give it to the rider only once the parcel is in their hands.",
+      "Every booking has a 4-digit delivery code. When you book, we send you a message for your customer with that code, and you must forward it to them. Where we can message your customer on WhatsApp, we send it to them too. Your customer should give the code to the rider only once the parcel is in their hands.",
+      "Keep the code to yourself and your customer. If your customer does not have the code, the rider cannot complete the delivery.",
       "A delivery is complete when the rider has photographed the parcel at the customer and entered the correct code. After three wrong codes the order is locked and our office contacts the customer before it can be completed.",
       "Riders photograph each parcel at pickup and at delivery. These photos are kept as a record of the handover.",
     ],
@@ -114,7 +119,7 @@ export const terms: TermsSection[] = [
     id: "privacy",
     title: "12. Your information",
     body: [
-      "To run deliveries we keep: names and WhatsApp numbers of merchants, customers and riders; pickup and delivery locations; the messages sent to our WhatsApp number; shop product photos; parcel photos; and records of every order, payment and receipt. For riders we also keep the details and photos from their application and their shift, check-in and bike records, including the location their phone reports when they check in at a delivery location or bring a parcel back to our office.",
+      "To run deliveries we keep: names and WhatsApp numbers of merchants, customers and riders; the ID number and ID photo of the owner or representative of each shop; pickup and delivery locations; the messages sent to our WhatsApp number; shop product photos; parcel photos; and records of every order, payment and receipt. For riders we also keep the details and photos from their application and their shift, check-in and bike records, including the location their phone reports when they check in at a delivery location or bring a parcel back to our office.",
       "Messages travel through WhatsApp (Meta) and our WhatsApp service provider; PIN-prompt payments go through pawaPay. We use this information only to provide and improve the service, keep records required by law, and resolve disputes. We do not sell it.",
       "You can ask us what we hold about you, or ask us to correct it, using the contact details on this site.",
     ],

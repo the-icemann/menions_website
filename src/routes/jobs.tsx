@@ -36,12 +36,12 @@ const NEEDS = [
   { icon: HomeIcon, title: "LC1 letter", text: "A photo of a letter from your LC1, and where you live: village or zone and parish." },
   { icon: UsersRoundIcon, title: "A guarantor", text: "Someone who knows you well and vouches for you, like a relative or employer: their name and phone number." },
   { icon: CameraIcon, title: "A selfie", text: "So the office knows who to expect at the bike." },
-  { icon: BikeIcon, title: "Own bike? Optional", text: "Give its number plate, or tap No own bike: you'll ride one of our electric bikes." },
+  { icon: BikeIcon, title: "No bike needed", text: "Every Menions rider rides one of our electric bikes. We don't take riders on their own motorbikes for now." },
 ]
 
 const STEPS = [
   { title: "Send “rider” on WhatsApp", text: "Message the Menions number, or tap Ride with us. Agree to the privacy notice and the assistant walks you through the questions, one at a time." },
-  { title: "Send your details and photos", text: "Name, permit, NIN, plate (or no own bike), where you live, your guarantor, then the four photos. Check the summary and tap Submit." },
+  { title: "Send your details and photos", text: "Name, permit, NIN, where you live, your guarantor, then the four photos. Check the summary and tap Submit." },
   { title: "The office checks your application", text: "We look at every detail and may call your guarantor. You may be asked to bring the originals. You get the answer on WhatsApp." },
   { title: "Get your bike and your shift", text: "Approved riders are put on the roster: each electric bike is shared by two riders, one in group A and one in group B." },
   { title: "Start riding", text: "An hour before each shift the assistant asks if you're coming. Tap I'm at the office to start, and jobs come straight to your WhatsApp." },
@@ -53,7 +53,7 @@ const SHIFT = [
   { icon: ZapIcon, title: "Start on time", text: "You can start from an hour before your shift. After 07:00 / 14:00 you're marked late, and after 08:30 / 15:30 the bike can only be released by the office." },
   { icon: MapPinCheckIcon, title: "Check in with one tap", text: "Each shift start sends you a one-time link that reads your phone's location once, so the office knows you're at work." },
   { icon: BatteryChargingIcon, title: "Hand the bike back", text: "Tap Go off shift, send 2 or more photos of the bike and its battery level. It's due 15 minutes after your shift ends, so the next rider can start." },
-  { icon: UserCheckIcon, title: "Extra shifts", text: "Riders not on the roster can work extra shifts on their own bike during working hours." },
+  { icon: UserCheckIcon, title: "Covering a shift", text: "When a rostered rider can't come, the office may ask another rider to cover the shift on that bike." },
 ]
 
 const ON_SHIFT = [
@@ -69,7 +69,7 @@ const ON_SHIFT = [
 const QUESTIONS = [
   {
     q: "Do I need my own motorbike?",
-    a: "No. Riders without a bike ride one of our electric bikes on a rostered shift. If you have your own bike, give its number plate when you apply.",
+    a: "No, and for now you can't use one. Every Menions rider works on one of our electric bikes, on a rostered shift. That way every bike, handover and delivery can be accounted for.",
   },
   {
     q: "Is there an app to install?",
