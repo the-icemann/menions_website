@@ -74,7 +74,8 @@ export const terms: TermsSection[] = [
     id: "delivery",
     title: "7. Delivery and the delivery code",
     body: [
-      "When a rider picks up a parcel, your customer receives a 4-digit delivery code. They should give it to the rider only once the parcel is in their hands.",
+      "Every booking has a 4-digit delivery code. When you book, we send you a message for your customer with that code, and you must forward it to them. Where we can message your customer on WhatsApp, we send it to them too. Your customer should give the code to the rider only once the parcel is in their hands.",
+      "Keep the code to yourself and your customer. If your customer does not have the code, the rider cannot complete the delivery.",
       "A delivery is complete when the rider has photographed the parcel at the customer and entered the correct code. After three wrong codes the order is locked and our office contacts the customer before it can be completed.",
       "Riders photograph each parcel at pickup and at delivery. These photos are kept as a record of the handover.",
     ],
