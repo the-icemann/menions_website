@@ -33,6 +33,7 @@ export const terms: TermsSection[] = [
     title: "3. Merchant accounts",
     body: [
       "To use Menions a business registers on WhatsApp with its shop name, owner name, what it sells, a pickup location, a landmark and 1 to 3 photos of what it sells. The WhatsApp number used to register is the account.",
+      "The person registering also gives their identity: whether they are the owner or represent the owner, their name, their National ID number (or passport or other ID number) and a photo of that ID. Shops registered before we asked for this are asked from their WhatsApp menu. We keep it to know who is behind each shop. Only our office sees it, and we give it to the police only if a delivery is linked to a crime.",
       "We review every new shop before its first plan or free trial starts. If we approve it, the plan or trial starts from that moment. If we decline a shop that has paid, we tell you why and refund your payment in full to the Mobile Money account it came from. A shop on the free trial has paid nothing, so there is nothing to refund.",
       "You must give accurate details and keep your pickup location up to date. We may suspend an account that gives false information, misuses the service or breaks these terms.",
     ],
@@ -118,7 +119,7 @@ export const terms: TermsSection[] = [
     id: "privacy",
     title: "12. Your information",
     body: [
-      "To run deliveries we keep: names and WhatsApp numbers of merchants, customers and riders; pickup and delivery locations; the messages sent to our WhatsApp number; shop product photos; parcel photos; and records of every order, payment and receipt. For riders we also keep the details and photos from their application and their shift, check-in and bike records, including the location their phone reports when they check in at a delivery location or bring a parcel back to our office.",
+      "To run deliveries we keep: names and WhatsApp numbers of merchants, customers and riders; the ID number and ID photo of the owner or representative of each shop; pickup and delivery locations; the messages sent to our WhatsApp number; shop product photos; parcel photos; and records of every order, payment and receipt. For riders we also keep the details and photos from their application and their shift, check-in and bike records, including the location their phone reports when they check in at a delivery location or bring a parcel back to our office.",
       "Messages travel through WhatsApp (Meta) and our WhatsApp service provider; PIN-prompt payments go through pawaPay. We use this information only to provide and improve the service, keep records required by law, and resolve disputes. We do not sell it.",
       "You can ask us what we hold about you, or ask us to correct it, using the contact details on this site.",
     ],

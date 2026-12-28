@@ -194,7 +194,7 @@ function Steps({ kind }: { kind: SignupKind }) {
     [
       "Send “hi”",
       kind === "shop"
-        ? "The assistant registers your shop, you choose a plan, and after a quick check you can book deliveries."
+        ? "The assistant registers your shop (have your National ID or passport ready), you choose a plan, and after a quick check you can book deliveries."
         : "The assistant takes your rider application: your details, permit and ID photos. The office then calls you.",
     ],
   ]
